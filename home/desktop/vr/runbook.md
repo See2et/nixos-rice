@@ -18,7 +18,7 @@ Desktop では WiVRn に PICO 4 を接続し、Steam の VRChat を Proton + xri
    /run/current-system/sw/bin/vrchat-wivrn %command%
    ```
 
-4. 同じ Desktop セッションで `wayvr-openxr`、またはアプリ一覧の **WayVR (OpenXR)** を起動します。WiVRn の manifest はこの起動プロセスに渡ります。
+4. PICO の WiVRn アプリ一覧で **WayVR** を選びます。Desktop の `wayvr-openxr` や **WayVR (OpenXR)** からも同じランタイムで起動できます。
 
 ## 実機 QA
 

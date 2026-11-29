@@ -8,6 +8,7 @@
 
 - Desktop の主経路は PICO 4 → WiVRn → VRChat（Proton + xrizer）と WayVR（OpenXR）。実機 QA を通すまで ALVR、SteamVR、OyasumiVR の従来経路を保持する。
 - Nix は NVENC 対応サーバー、同じ公式リリースのハッシュ固定 APK、起動コマンドを提供する。サーバーは手動で起動し、起動時は `--no-manage-active-runtime` を付ける。Dashboard からの起動にも同じ条件を適用する。
+- Home Manager がユーザーの `applications/wayvr.desktop` を配布し、WiVRn のアプリ一覧の WayVR から `wayvr-openxr` を起動する。
 - `XR_RUNTIME_JSON` と `VR_OVERRIDE` は対象プロセスとその子だけに渡す。Steam の VRChat 起動オプションはユーザーが Steam の UI で設定・復元する。Steam depot、OpenXR selector、OpenVR の既存登録を直接変更しない。
 - APK の導入とペアリング、接続先、PICO 側の輝度・リフレッシュレート、音声デバイスの選択はユーザーが管理する。Nix でペアリング情報と WayVR の生成状態を配布しない。
 - WiVRn と ALVR の切り替え時は VRChat、WayVR、使用中のサーバーを停止する。具体的な起動順、実機 QA、復帰手順は [Desktop VR 運用手順](runbook.md) を参照する。

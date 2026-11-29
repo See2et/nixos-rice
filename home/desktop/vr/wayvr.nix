@@ -52,6 +52,13 @@ in
     "wayvr/openxr_actions.json5".source = ./wayvr/openxr_actions.json5;
   };
 
+  xdg.dataFile."applications/wayvr.desktop" = lib.mkIf isX86_64 {
+    source = pkgs.runCommand "wayvr-wivrn.desktop" { } ''
+      substitute ${wayvrPackage}/share/applications/wayvr.desktop "$out" \
+        --replace-fail $'\nExec=wayvr\n' $'\nExec=${wayvrOpenxr}/bin/wayvr-openxr\n'
+    '';
+  };
+
   xdg.desktopEntries.wayvr-openxr = lib.mkIf isX86_64 {
     name = "WayVR (OpenXR)";
     genericName = "VR desktop shell";
