@@ -106,8 +106,8 @@
 
 - WiVRn では PICO 接続後に `wayvr-openxr` を起動する。Touch 互換の `openxr_actions.json5` は左 X の二度押しで表示切替、左 Y hold で移動、右 B hold で回転、左 Menu の二度押しでリセットを指定する。固定ファイルの変更は Nix 側でレビューする。
 - ALVR + SteamVR では `wayvr-openvr` を正規導線とし、SteamVR 起動後に実行する。wrapper は `--show` を付け、dashboard/watch を起動時から表示する。
-- Niri では `screencopy` freeze と PipeWire CPU の `no more input formats` を避けるため `capture_method: pipewire` を固定する。WayVR 26.2.1 の PipeWire GPU 経路は NVIDIA で BGRx/DMA-BUF を合意して Streaming まで到達する。desktop mirror は WayVR 内の **Add Mirror** (`::NewMirror`) から作り、PipeWire portal で対象 monitor を選ぶ。portal の選択/token は runtime state なのでNixへ固定しない。
-- `conf.d/zz-saved-config.json5` は base の `config.yaml` より後に読み込まれ、`capture_method` を上書きする。既存環境では Dashboard の **Wayland capture method** も `PipeWire` に変更し、Nix設定だけ変えて反映済みと誤認しない。
+- Niri では `screencopy` freeze と PipeWire CPU の `no more input formats` を避けるため `capture_method: pipewire` を固定する。WayVR 26.2.1 の PipeWire GPU 経路は NVIDIA で BGRx/DMA-BUF を合意して Streaming まで到達する。desktop mirror はキーボード上部のタスクバーにある三本線メニューの **Add a new mirror overlay** (`::NewMirror`) から作り、PipeWire portal で対象 monitor を選ぶ。portal の選択と token は runtime が管理する。
+- `conf.d/zz-saved-config.json5` は base の `config.yaml` より後に読み込まれ、`capture_method` を上書きする。保存済みの設定で別の方式が選ばれている場合は、Dashboard の **Settings** → **Miscellaneous** → **Screen capture method** で **PipeWire GPU** を選ぶ。
 - WayVR は `conf.d` 内の全ファイルを設定として読み込む。runtime state を手動移行するときの backup は必ず `conf.d` の外へ置く。`.bak`を同居させると unsupported file format で起動時にpanicする。
 - SteamVR標準のDesktop ViewがWayland上で黒くなる問題はValve側の独立した既知制約であり、WayVRのPipeWire capture不良を裏付ける証拠として扱わない。
 - Wayland mirror は desktop の閲覧用途であり、WayVR 26.2.1 では mirror 自体への mouse input は提供しない。XSOverlay の完全互換ではない。

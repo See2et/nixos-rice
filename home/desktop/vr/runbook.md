@@ -11,7 +11,7 @@ Desktop では WiVRn に PICO 4 を接続し、Steam の VRChat を Proton + xri
 ## 起動
 
 1. 先に VRChat、WayVR、OyasumiVR、ALVR、SteamVR を終了します。Desktop の端末で `systemctl --user start wivrn.service` を実行します。`wivrnctl list-paired` がサーバーに応答してから `wivrn-dashboard` を開きます。
-2. 初回は Dashboard の **Headsets** で **Pair a new headset** を選び、PICO で WiVRn を開いて Desktop を選択し、表示された PIN でペアリングします。2 回目からは PICO 側で保存済みの Desktop に接続します。
+2. PICO で WiVRn を開き、Desktop に接続する前にロビーのマイクアイコンを有効にします。権限の確認が出たらマイクへのアクセスを許可します。初回は Desktop の Dashboard で **Headsets** → **Pair a new headset** を選び、PICO で Desktop を選択して表示された PIN でペアリングします。2 回目からは PICO 側で保存済みの Desktop に接続します。
 3. Steam の VRChat → **プロパティ** → **起動オプション**に次を入れます。以前の起動オプションにゲーム引数があれば `%command%` の後ろに残します。互換性ツールは Proton を使い、Steam の起動時に **Launch VRChat in Steam VR Mode** を選びます。この起動オプションは VRChat のプロセスツリーに WiVRn と xrizer を指定します。[Proton の OpenVR 設定処理](https://github.com/ValveSoftware/Proton/blob/proton_11.0/proton)
 
    ```text
@@ -26,9 +26,9 @@ Desktop では WiVRn に PICO 4 を接続し、Steam の VRChat を Proton + xri
 | --- | --- |
 | 輝度 | PICO のクイック設定で輝度を変え、WiVRn に戻って反映を確認する。ALVR に戻したときにも、同じ輝度で見え方を比較する。 |
 | 72 Hz・映像 | WiVRn の PICO 側 **Settings** → **Refresh rate** で `72` を選ぶ。接続し直し、PICO 側の設定値と `journalctl --user -u wivrn.service -b` のリフレッシュレート・`Encoder configuration` を確認する。`nvenc` の使用、codec、切断や目立つコマ落ちの有無を記録する。 |
-| 再生とマイク | 接続後に Desktop の音量設定で WiVRn の出力先を選び、PICO で VRChat の音が聞こえることを確認する。WiVRn のマイクアイコンを有効にし、PICO 側で権限を許可する。VRChat で WiVRn の入力を選び、発話時の入力レベルを確認する。 |
+| 再生とマイク | 接続後に Desktop の音量設定で WiVRn の出力先を選び、PICO で VRChat の音が聞こえることを確認する。マイクを無効にしたまま接続した場合は、PICO で切断し、ロビーでマイクを有効にして権限を許可してから再接続する。VRChat で WiVRn の入力を選び、発話時の入力レベルを確認する。 |
 | 入力 | VRChat で両手の追従、トリガー、グリップ、スティック、メニューを確認する。WayVR の左 X 二度押しで表示を切り替え、ポインターと選択・スクロールを試す。 |
-| デスクトップミラー | WayVR の **Add Mirror** から PipeWire portal で Niri のモニターを選ぶ。画面が更新されることを確認する。既存の保存設定が優先される場合は WayVR の **Wayland capture method** を **PipeWire** に合わせる。 |
+| デスクトップミラー | WayVR のキーボード上部のタスクバーで三本線メニューを開き、**Add a new mirror overlay** を選ぶ。PipeWire portal で Niri のモニターを選び、画面が更新されることを確認する。保存済みの設定で別の方式が選ばれている場合は、WayVR Dashboard の **Settings** → **Miscellaneous** → **Screen capture method** で **PipeWire GPU** を選んでからミラーを追加する。 |
 | 移動・回転 | VRChat のワールド内で左 Y を押したまま手を上下・左右・前後に動かす。右 B を押したまま手の向きを左右に振り、yaw だけが変わることを確認する。各ボタンを離すと操作が止まり、左 Menu の二度押しか WayVR の **Reset playspace** で戻ることを確認する。VRChat のメニュー操作との競合も記録する。 |
 | 復帰 | 下記の手順で ALVR に戻し、PICO で映像と両手入力を確認する。`steamvr-diagnose` で WiVRn 起動前の OpenXR selector と一致することを確認する。 |
 
