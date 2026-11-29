@@ -78,7 +78,7 @@
 2. `nix build .#nixosConfigurations.desktop.config.system.build.toplevel` でビルドを確認する。
 3. 必要なら `nix eval` で option の読み取りだけ行う。
 4. 反映はユーザーが `sudo nixos-rebuild dry-activate --flake /etc/nixos#desktop`、次に `test`、最後に `switch` を手動で実行する。
-5. VR 固有の Nix 管理コマンドは `systemctl --user start/stop wivrn.service`, `wivrn-dashboard`, `vrchat-wivrn`, `steamvr-diagnose`, `steamvr-runtime-env`, `steamvr-select-openxr --manifest`, `steamvr-select-openxr --restore`, `alvr-quality-profile status`, `alvr-quality-profile apply`, `wayvr-openxr`, `wayvr-openvr` に限る。
+5. VR 固有の Nix 管理コマンドは `systemctl --user start/stop/restart wivrn.service`, `wivrn-dashboard`, `vrchat-wivrn`, `steamvr-diagnose`, `steamvr-runtime-env`, `steamvr-select-openxr --manifest`, `steamvr-select-openxr --restore`, `alvr-quality-profile status`, `alvr-quality-profile apply`, `wayvr-openxr`, `wayvr-openvr` に限る。
 6. SteamVR branch 選択と ALVR Dashboard からの SteamVR 起動は user-owned runtime 操作であり、前項の Nix 管理コマンドには含めない。
 7. active runtime selector の切り替えは、`steamvr-select-openxr` の明示コマンドで行い、事前 backup か absent-state marker と失敗時 restore をセットで扱う。
 8. ALVR quality profile は `status`、ALVR Dashboard と SteamVR の起動、`apply`、Dashboard の **Restart SteamVR**、PICO client 再接続、`status`、physical HMD QA の順で適用する。
