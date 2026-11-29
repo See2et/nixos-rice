@@ -4,6 +4,7 @@ Desktop（NixOS x86_64-linux）、WSL（NixOS-WSL）、Darwin（nix-darwin + Hom
 
 - [導入](#導入) / [日常の更新](#日常の更新) / [依存の更新](#依存の更新) / [ロールバック](#ロールバックnixos)
 - 常時稼働開発ホスト（Herdr / Mosh / Web Preview / Sunshine）: [remote-development.md](docs/remote-development.md)
+- Desktop VR（PICO 4 / WiVRn / VRChat / WayVR）: [起動・実機 QA・ALVR への復帰](home/desktop/vr/runbook.md)
 - Skills 更新時の Codex 自動監査・再実行: [skills-audit.md](docs/skills-audit.md)
 - エージェントの作業制約: [AGENTS.md](AGENTS.md)
 
@@ -138,6 +139,8 @@ sudo darwin-rebuild switch --flake path:/etc/nixos#darwin
 ```
 
 ## 依存の更新
+
+Desktop の WiVRn はベース nixpkgs のリリースを使います。サーバーの版が変わるときは、同じタグの公式 `WiVRn-release.apk` の SHA-256 を `modules/nixos/desktop/vr.nix` で更新し、[実機 QA](home/desktop/vr/runbook.md#実機-qa) をやり直します。
 
 Neovim の外部ツール（LSP / formatter / linter）は Nix、プラグインは lazy.nvim で管理します。`:Lazy sync` 後、検証した `:lua print(require("lazy.core.config").options.lockfile)` のファイルを `home/common/dotfiles/nvim/lazy-lock.json` へコピーして pin を保存します。実行用 lock は書き込み可能な state 配下にあり、リポジトリの pin が変わると次回起動時に同期されます。Treesitter はプラグイン更新時に parser / query を一緒に再構築します。Rust などシステムライブラリを使うプロジェクトでは、必要な依存を含む devShell 内から `nvim` を起動してください。
 

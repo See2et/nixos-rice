@@ -1,6 +1,7 @@
 {
   inputs,
   lib,
+  osConfig,
   pkgs,
   ...
 }:
@@ -24,6 +25,7 @@ let
     name = "wayvr-openxr";
     runtimeInputs = [ wayvrPackage ];
     text = ''
+      export XR_RUNTIME_JSON=${osConfig.services.wivrn.package}/share/openxr/1/openxr_wivrn.json
       exec ${wayvrPackage}/bin/wayvr --openxr --show "$@"
     '';
   };
@@ -53,7 +55,7 @@ in
   xdg.desktopEntries.wayvr-openxr = lib.mkIf isX86_64 {
     name = "WayVR (OpenXR)";
     genericName = "VR desktop shell";
-    comment = "Launch WayVR in explicit OpenXR mode";
+    comment = "Launch WayVR with the WiVRn OpenXR runtime";
     exec = "wayvr-openxr";
     terminal = false;
     type = "Application";

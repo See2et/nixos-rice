@@ -2,7 +2,15 @@
 
 ## 目的
 
-この文書は、Steam, SteamVR, ALVR, OyasumiVR, WayVR 周辺の変更で、どこを Nix が持ち、どこを実行時に任せるかを固定する。対象は desktop の VR 系だけで、laptop ターゲットは存在しない。
+この文書は、WiVRn, xrizer, Steam, SteamVR, ALVR, OyasumiVR, WayVR 周辺の変更で、どこを Nix が持ち、どこを実行時に任せるかを固定する。対象は desktop の VR 系だけで、laptop ターゲットは存在しない。
+
+## WiVRn の運用
+
+- Desktop の主経路は PICO 4 → WiVRn → VRChat（Proton + xrizer）と WayVR（OpenXR）。実機 QA を通すまで ALVR、SteamVR、OyasumiVR の従来経路を保持する。
+- Nix は NVENC 対応サーバー、同じ公式リリースのハッシュ固定 APK、起動コマンドを提供する。サーバーは手動で起動し、起動時は `--no-manage-active-runtime` を付ける。Dashboard からの起動にも同じ条件を適用する。
+- `XR_RUNTIME_JSON` と `VR_OVERRIDE` は対象プロセスとその子だけに渡す。Steam の VRChat 起動オプションはユーザーが Steam の UI で設定・復元する。Steam depot、OpenXR selector、OpenVR の既存登録を直接変更しない。
+- APK の導入とペアリング、接続先、PICO 側の輝度・リフレッシュレート、音声デバイスの選択はユーザーが管理する。Nix でペアリング情報と WayVR の生成状態を配布しない。
+- WiVRn と ALVR の切り替え時は VRChat、WayVR、使用中のサーバーを停止する。具体的な起動順、実機 QA、復帰手順は [Desktop VR 運用手順](runbook.md) を参照する。
 
 ## 参照すべき前提
 
@@ -70,7 +78,7 @@
 2. `nix build .#nixosConfigurations.desktop.config.system.build.toplevel` でビルドを確認する。
 3. 必要なら `nix eval` で option の読み取りだけ行う。
 4. 反映はユーザーが `sudo nixos-rebuild dry-activate --flake /etc/nixos#desktop`、次に `test`、最後に `switch` を手動で実行する。
-5. VR 固有の Nix 管理コマンドは `steamvr-diagnose`, `steamvr-runtime-env`, `steamvr-select-openxr --manifest`, `steamvr-select-openxr --restore`, `alvr-quality-profile status`, `alvr-quality-profile apply`, `wayvr-openxr`, `wayvr-openvr` に限る。
+5. VR 固有の Nix 管理コマンドは `systemctl --user start/stop wivrn.service`, `wivrn-dashboard`, `vrchat-wivrn`, `steamvr-diagnose`, `steamvr-runtime-env`, `steamvr-select-openxr --manifest`, `steamvr-select-openxr --restore`, `alvr-quality-profile status`, `alvr-quality-profile apply`, `wayvr-openxr`, `wayvr-openvr` に限る。
 6. SteamVR branch 選択と ALVR Dashboard からの SteamVR 起動は user-owned runtime 操作であり、前項の Nix 管理コマンドには含めない。
 7. active runtime selector の切り替えは、`steamvr-select-openxr` の明示コマンドで行い、事前 backup か absent-state marker と失敗時 restore をセットで扱う。
 8. ALVR quality profile は `status`、ALVR Dashboard と SteamVR の起動、`apply`、Dashboard の **Restart SteamVR**、PICO client 再接続、`status`、physical HMD QA の順で適用する。
@@ -96,6 +104,7 @@
 
 ## WayVR を desktop overlay / playspace mover として使う
 
+- WiVRn では PICO 接続後に `wayvr-openxr` を起動する。Touch 互換の `openxr_actions.json5` は左 X の二度押しで表示切替、左 Y hold で移動、右 B hold で回転、左 Menu の二度押しでリセットを指定する。固定ファイルの変更は Nix 側でレビューする。
 - ALVR + SteamVR では `wayvr-openvr` を正規導線とし、SteamVR 起動後に実行する。wrapper は `--show` を付け、dashboard/watch を起動時から表示する。
 - Niri では `screencopy` freeze と PipeWire CPU の `no more input formats` を避けるため `capture_method: pipewire` を固定する。WayVR 26.2.1 の PipeWire GPU 経路は NVIDIA で BGRx/DMA-BUF を合意して Streaming まで到達する。desktop mirror は WayVR 内の **Add Mirror** (`::NewMirror`) から作り、PipeWire portal で対象 monitor を選ぶ。portal の選択/token は runtime state なのでNixへ固定しない。
 - `conf.d/zz-saved-config.json5` は base の `config.yaml` より後に読み込まれ、`capture_method` を上書きする。既存環境では Dashboard の **Wayland capture method** も `PipeWire` に変更し、Nix設定だけ変えて反映済みと誤認しない。
