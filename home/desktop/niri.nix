@@ -38,13 +38,8 @@ in
       prefer-no-csd = true;
 
       binds = {
-        "Mod+Return".action.spawn = "herdr-new-window";
-        "Mod+Ctrl+Return".action.spawn = [
-          "alacritty"
-          "-e"
-          "herdr-home"
-          "shell"
-        ];
+        "Mod+Return".action.spawn = "alacritty";
+        "Mod+Ctrl+Return".action.spawn = "alacritty";
         "Mod+Shift+Return".action.spawn = "zen-twilight";
         "Mod+Shift+Space".action.show-hotkey-overlay = { };
         "Mod+Shift+Slash".action.show-hotkey-overlay = { };

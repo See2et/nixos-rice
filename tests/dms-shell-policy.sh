@@ -243,7 +243,8 @@ check_present "desktop profile must keep VR import ownership" '\./vr' 'home/desk
 check_present "desktop profile must keep Zen import ownership" '\./zen-browser\.nix' 'home/desktop/default.nix'
 check_present "desktop profile must keep XDG import ownership" '\./xdg\.nix' 'home/desktop/default.nix'
 check_present "desktop profile must import persistent Herdr terminal ownership" '\./herdr\.nix' 'home/desktop/default.nix'
-check_present "niri terminal launcher must use the Herdr CWD-aware window entrypoint" '"Mod\+Return"\.action\.spawn[[:space:]]*=[[:space:]]*"herdr-new-window"' 'home/desktop/niri.nix'
+check_present "niri Mod+Return must launch Alacritty directly" '"Mod\+Return"\.action\.spawn[[:space:]]*=[[:space:]]*"alacritty"[[:space:]]*;' 'home/desktop/niri.nix'
+check_present "niri Mod+Ctrl+Return must launch Alacritty directly" '"Mod\+Ctrl\+Return"\.action\.spawn[[:space:]]*=[[:space:]]*"alacritty"[[:space:]]*;' 'home/desktop/niri.nix'
 check_present "Herdr window helper must be packaged" 'name[[:space:]]*=[[:space:]]*"herdr-home"' 'home/desktop/herdr.nix'
 
 check_absent "desktop profile must stop importing HM bluetooth ownership" '\./bluetooth\.nix' 'home/desktop/default.nix'

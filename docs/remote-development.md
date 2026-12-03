@@ -2,7 +2,7 @@
 
 ## 構成と境界
 
-- 自宅: niri + Alacrittyの別WindowからHerdr Terminalへdirect attach。
+- 自宅では通常のターミナル起動でAlacrittyのシェルを開く。Herdrで作業する場合はlauncherやCLIからHerdr Terminalを開く。
 - Mac: Macのローカルシェルから `herdr --remote home`。自宅と同じUnixユーザー `see2et` のデフォルトsessionを使う。Moshは予備の接続経路として維持する。
 - Web: Tailscale Serveによるtailnet限定HTTPS。dev serverのupstreamはloopbackのみ。
 - GUI: Moonlight → Tailscale → Sunshine → ログイン済みの同じniriセッション。
@@ -92,7 +92,7 @@ SSHはMoshの初回認証にも必要。公開鍵を確認できるまでは現�
 
 ## Terminalの日常操作
 
-`Mod+Return` のproject選択画面から `+ Create project` を選び、ディレクトリを選択する。
+Herdrのprojectを作成するには、launcherの「Herdr: Projects (Create / Configure / Remove)」を開き、`+ Create project` とディレクトリを選ぶ。
 Project名は選んだディレクトリ名から自動で付くため、名前の入力は不要。
 開始ディレクトリは現在地をそのまま選べるほか、ghqリポジトリ・お気に入り・最近使った場所から検索できる。
 ghq配下である必要はない。パスを手入力する場合はTab補完が使える。
@@ -106,9 +106,8 @@ herdr-home project ~/Projects/my-project --label my-project
 
 | 操作 | 導線 |
 |---|---|
-| 新しいTerminal Window | `Mod+Return` |
-| 今回だけ通常のシェル（Herdrを使わない） | `Mod+Ctrl+Return`、またはlauncherの「Terminal: Plain Shell (without Herdr)」 |
-| projectを作成・設定・削除する | launcherの「Herdr: Projects (Create / Configure / Remove)」 |
+| Alacrittyで通常のシェルを開く | `Mod+Return`、`Mod+Ctrl+Return`、またはlauncherの「Terminal: Plain Shell (without Herdr)」 |
+| Herdr Terminalを新しく開く／projectを作成・設定・削除する | launcherの「Herdr: Projects (Create / Configure / Remove)」 |
 | Window移動 | 既存のniri `Mod+h/j/k/l` |
 | 既存Terminalを開く | launcherの「Herdr: Restore Terminal」 |
 | projectの全Terminalを開く | `herdr-home restore --workspace w1 --all` |
@@ -116,10 +115,7 @@ herdr-home project ~/Projects/my-project --label my-project
 | MacのTUIへ引き継ぐ | 自宅またはSSH先で`herdr-home handoff`、続けてMacのローカルシェルから`herdr --remote home` |
 
 `w1`は例。実際のIDは一覧から取得する。`restore`は新しいTabを作成せず、既存のmanaged Windowがあればfocusする。
-`Mod+Return`はフォーカス元のmanaged Terminalのprojectと現在のforeground CWDを引き継ぐ。
-別アプリから起動した場合はAlacritty内でprojectをfuzzy選択する。
-選択画面には新規作成、`Open plain shell (without Herdr)`、`Remove project...`も表示する。
-Herdr内からでも上記launcher、または`herdr-home new --choose`で選択画面を開ける。
+Herdrのproject選択画面は、上記のHerdrランチャーまたは`herdr-home new --choose`で開ける。
 `herdr-home new --workspace ID --cwd PATH --label NAME`で明示指定もできる。
 
 開始ディレクトリは後から登録できる。たとえばdotfilesの場所をお気に入りに追加し、
