@@ -77,8 +77,32 @@ class PluginTests(unittest.TestCase):
                 ("plugin", "enable", "miloa-management"),
             ])
 
-    def test_conflicting_local_source_is_refused_before_any_write(self):
-        existing = {"id": "miloa-management", "source": "path:/other-checkout", "enabled": False}
+    def test_drifted_local_path_source_is_repaired_to_declared_path(self):
+        plugins = {
+            "tasks": {"id": "tasks", "source": "builtin:tasks", "enabled": True},
+            "miloa-management": {"id": "miloa-management", "source": "path:/tmp/worktree-checkout", "enabled": True},
+        }
+        writes = []
+
+        def cli(*args):
+            if args == ("plugin", "list"):
+                return {"plugins": list(plugins.values())}
+            if args == ("plugin", "config", "provider-acp"):
+                return {"values": {"customAgents": json.dumps([self.manifest["agy"]])}}
+            if args == ("plugin", "config", "provider-claude-code"):
+                return {"values": {"fullAccessApprovalsEnabled": True}}
+            writes.append(args)
+            if args[:2] == ("plugin", "install"):
+                plugins["miloa-management"] = {"id": "miloa-management", "source": args[2], "enabled": True}
+            return {}
+
+        with patch.object(bb, "cli", side_effect=cli):
+            bb.configure(self.manifest)
+            self.assertEqual(plugins["miloa-management"]["source"], self.source)
+            self.assertIn(("plugin", "install", self.source, "--yes"), writes)
+
+    def test_conflicting_non_path_source_is_refused_before_any_write(self):
+        existing = {"id": "miloa-management", "source": "git:https://example.invalid/other.git", "enabled": False}
 
         def read_only(*args):
             if args == ("plugin", "list"):

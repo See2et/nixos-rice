@@ -162,7 +162,8 @@ in
       ];
       ExecStartPre = prepare;
       ExecStart = "${bb}/bin/bb-app --data-dir %h/.bb --server-bind-host 127.0.0.1 --server-port 38886 --host-daemon-port 38887 --no-in-app-updates --bundled";
-      ExecStartPost = "${pkgs.python3}/bin/python3 ${./scripts/configure-bb.py} ${manifest}";
+      # Prefix '-' keeps bb.service alive if post-start plugin reconciliation fails.
+      ExecStartPost = "-${pkgs.python3}/bin/python3 ${./scripts/configure-bb.py} ${manifest}";
       UMask = "0077";
       Restart = "on-failure";
       RestartSec = 10;

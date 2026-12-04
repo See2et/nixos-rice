@@ -40,14 +40,22 @@ def configure(manifest):
     for plugin in manifest["plugins"]:
         existing = plugins.get(plugin["id"])
         if existing is not None and existing.get("source") != plugin["source"]:
-            raise ValueError(
-                f"plugin {plugin['id']} source conflicts: "
-                f"expected {plugin['source']!r}, found {existing.get('source')!r}"
-            )
+            existing_source = existing.get("source") or ""
+            if existing_source.startswith("path:") and plugin["source"].startswith("path:"):
+                print(
+                    f"warning: plugin {plugin['id']} source drifted from "
+                    f"{plugin['source']!r} to {existing_source!r}; re-registering declared path",
+                    file=sys.stderr,
+                )
+            else:
+                raise ValueError(
+                    f"plugin {plugin['id']} source conflicts: "
+                    f"expected {plugin['source']!r}, found {existing.get('source')!r}"
+                )
 
     for plugin in manifest["plugins"]:
         existing = plugins.get(plugin["id"])
-        if existing is None:
+        if existing is None or existing.get("source") != plugin["source"]:
             cli("plugin", "install", plugin["source"], "--yes")
         elif not existing["enabled"]:
             cli("plugin", "enable", plugin["id"])
