@@ -17,6 +17,7 @@
     ./xdg.nix
     ./theme.nix
     ./storage-notification.nix
+    ./rust-storage.nix
   ];
 
   options.programs.niri.enable = lib.mkEnableOption "niri";

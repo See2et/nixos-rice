@@ -15,6 +15,10 @@
     options = "";
   };
 
+  services.journald.extraConfig = ''
+    SystemMaxUse=500M
+  '';
+
   nix.optimise = {
     automatic = true;
     dates = [ "weekly" ];
