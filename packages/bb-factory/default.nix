@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation {
     # The adapter fixture creates its executable at runtime inside the sandbox.
     substituteInPlace test/factory.test.js \
       --replace-fail '#!/usr/bin/env node' '#!${nodejs_24}/bin/node'
-    node --test
+    node --test test/*.test.js
     runHook postCheck
   '';
 
