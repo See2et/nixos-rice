@@ -44,11 +44,11 @@
     "bb-factory": {
       "flake": false,
       "locked": {
-        "lastModified": 1796636000,
-        "narHash": "sha256-f8nn2LR+UudZ790OpH2tpv8H9Pq/8rlPnf8w7VM1G1E=",
+        "lastModified": 1796639015,
+        "narHash": "sha256-IMaDTqTy7vn6NdJSYsjT9TireOXWKLsFFeI+45CyEFo=",
         "ref": "main",
-        "rev": "0620418986cb73de31952920aa306bd600ea62dd",
-        "revCount": 21,
+        "rev": "77d9ca26c7853d0cfc2855c97f706e6b0c65f409",
+        "revCount": 22,
         "type": "git",
         "url": "ssh://git@github.com/See2et/bb-factory.git"
       },
