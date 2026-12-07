@@ -457,6 +457,7 @@
             in
             assert sunshine.enable && !sunshine.openFirewall && !sunshine.capSysAdmin;
             assert sunshine.settings.capture == "wlr";
+            assert !(builtins.elem "-DSUNSHINE_ENABLE_CUDA:BOOL=FALSE" sunshine.package.cmakeFlags);
             assert sunshine.settings.system_tray == "disabled";
             assert
               desktop.systemd.user.services.sunshine.environment.LD_LIBRARY_PATH == "/run/opengl-driver/lib";

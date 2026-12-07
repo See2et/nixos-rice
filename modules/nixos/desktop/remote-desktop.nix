@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 let
   sunshinePort = 47989;
@@ -6,6 +6,7 @@ in
 {
   services.sunshine = {
     enable = true;
+    package = pkgs.sunshine.override { cudaSupport = true; };
     autoStart = true;
     capSysAdmin = false;
     openFirewall = false;

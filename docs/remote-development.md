@@ -256,7 +256,7 @@ MacのMoonlightに`nixos.taile209b8.ts.net`をAdd PCし、PINを自宅の管理U
 47990をtailnetへ開放しない。通常の映像・入力通信はTailscale経由で直接行う。
 
 - Moonlightの開始設定: Desktop、1080p、60fps、SDR、H.264。
-- captureは`wlr`、encoderは`nvenc`。KMS権限を自動追加しない。
+- captureは`wlr`、encoderは`nvenc`。wlrで取得したフレームをNVENCへ渡すため、SunshineはCUDAサポートを有効にしてビルドする。KMS権限を自動追加しない。
 - Sunshineのuser serviceに限り`/run/opengl-driver/lib`をライブラリ検索先に設定する。NVENCの動的ロードに必要な`libcuda.so.1`と`libnvidia-encode.so.1`をここから読む。
 - Sunshineのトレイアイコンと通知を無効にする。配信開始時のSVGアイコン更新に伴うQuickshellクラッシュの回避策で、映像・音声配信は無効にしない。
 - `tailscale ping homeの実ホスト名`でdirect/relayを確認する。relay時は画質・遅延が悪化し得る。
