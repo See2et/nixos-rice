@@ -12,19 +12,23 @@ if [[ ! -d "$ghq_root" ]]; then
   exit 0
 fi
 
-# 1. Remove stale target/ directories inside .git/bb-factory-tasks worktrees.
+# 1. Remove stale target/ directories inside .git/bb-factory-{tasks,integrations} worktrees.
 #    cargo-sweep skips hidden directories such as .git/, so clean them explicitly
-#    only when nothing inside target/ has been modified in the last 24 hours.
+#    only when nothing inside target/ has been modified in the last 2 hours.
 while IFS= read -r -d '' target_dir; do
   worktree_dir="${target_dir%/target}"
   if [[ ! -f "$worktree_dir/Cargo.toml" ]]; then
     continue
   fi
-  if [[ -n "$(find "$target_dir" -mmin -1440 -print -quit 2>/dev/null)" ]]; then
+  if [[ -n "$(find "$target_dir" -mmin -120 -print -quit 2>/dev/null)" ]]; then
     continue
   fi
   rm -rf -- "$target_dir"
-done < <(find "$ghq_root" -maxdepth 6 -type d -path '*/.git/bb-factory-tasks/*/*/target' -print0 2>/dev/null)
+done < <(
+  find "$ghq_root" -maxdepth 9 -type d \
+    \( -path '*/.git/bb-factory-tasks/*/*/target' -o -path '*/.git/bb-factory-integrations/*/target' \) \
+    -prune -print0 2>/dev/null
+)
 
 # 2. Sweep stale build artifacts in regular Rust projects (older than 2 days).
 cargo-sweep sweep --recursive --time 2 "$ghq_root"

@@ -41,7 +41,7 @@ in
 
   systemd.user.services.desktop-rust-target-cleanup = {
     Unit = {
-      Description = "Clean stale Rust target directories (including bb-factory-tasks)";
+      Description = "Clean stale Rust target directories (including bb-factory worktrees)";
     };
     Service = {
       Type = "oneshot";
@@ -58,7 +58,7 @@ in
     };
     Timer = {
       OnBootSec = "15min";
-      OnUnitActiveSec = "6h";
+      OnUnitActiveSec = "2h";
       Persistent = true;
       Unit = "desktop-rust-target-cleanup.service";
     };
