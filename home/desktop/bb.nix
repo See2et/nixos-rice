@@ -14,6 +14,7 @@ let
   agy = pkgs.callPackage ../../packages/agy { };
   claude = pkgs.callPackage ../../packages/claude-code { };
   codex = inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.codex;
+  openArtifacts = pkgs.callPackage ../../packages/open-artifacts { };
   merge = ../common/programs/merge-agent-config.py;
   trustedWorkspaces = import ../../lib/agent-trusted-workspaces.nix config.home.homeDirectory;
   claudeTrust = pkgs.writeText "claude-workspace-trust.json" (
@@ -115,6 +116,7 @@ in
     - 一時作業は専用ディレクトリにまとめ、可能なら終了・失敗時に自動で片付ける。終了前に残存物を確認し、継続利用や復旧のため残す場合は場所・理由を報告する。必要な成果は永続保存先へ移し、他の作業で使用中のものや未保存の変更は削除しない。
   '';
   home.file.".bb/skills/bb-factory".source = "${bbFactory}/share/bb/skills/bb-factory";
+  home.file.".bb/skills/open-artifacts".source = "${openArtifacts}/share/open-artifacts/skill";
   home.activation.agentWorkspaceTrust = lib.hm.dag.entryAfter [ "writeBoundary" "sharedAgentMcp" ] ''
     run ${pkgs.python3}/bin/python3 ${merge} \
       "${config.home.homeDirectory}/.claude.json" ${claudeTrust}
@@ -142,6 +144,7 @@ in
             agy
             claude
             codex
+            openArtifacts
             pkgs.nodejs_24
             pkgs.git
             pkgs.gh

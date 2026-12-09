@@ -10,6 +10,7 @@
 let
   agy = pkgs.callPackage ../../packages/agy { };
   claudeCode = pkgs.callPackage ../../packages/claude-code { };
+  open-artifacts = pkgs.callPackage ../../packages/open-artifacts { };
   pencil-cli = pkgs.callPackage ../../packages/pencil-cli { };
   vite-plus = pkgs.callPackage ../../packages/vite-plus { };
   python-debug = pkgs.python3.withPackages (ps: [ ps.debugpy ]);
@@ -81,6 +82,7 @@ in
       inputs.ax.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.codex
       opencodePackage
+      open-artifacts
       pencil-cli
       vite-plus
     ];
