@@ -846,6 +846,22 @@
         "type": "github"
       }
     },
+    "ponytail": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796873316,
+        "narHash": "sha256-DR8SJO0EfOnYIAD7A7oVl6tPybH7TIgDotCaYz1atm4=",
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "rev": "7820327f17ef3995a06f93d0dcf218245f5b350f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agent-skills-nix": "agent-skills-nix",
@@ -902,6 +918,7 @@
       "inputs": {
         "imozuru": "imozuru",
         "personal-skills": "personal-skills",
+        "ponytail": "ponytail",
         "yomiyasu": "yomiyasu"
       },
       "locked": {

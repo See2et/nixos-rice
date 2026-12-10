@@ -15,6 +15,7 @@ let
   claude = pkgs.callPackage ../../packages/claude-code { };
   codex = inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.codex;
   openArtifacts = pkgs.callPackage ../../packages/open-artifacts { };
+  ponytail = inputs.skills.inputs.ponytail;
   merge = ../common/programs/merge-agent-config.py;
   trustedWorkspaces = import ../../lib/agent-trusted-workspaces.nix config.home.homeDirectory;
   claudeTrust = pkgs.writeText "claude-workspace-trust.json" (
@@ -102,7 +103,21 @@ let
   '';
 in
 {
-  imports = [ ../common/programs/bb-client.nix ];
+  imports = [
+    ../common/programs/bb-client.nix
+    {
+      home.file = lib.listToAttrs (
+        map (name: lib.nameValuePair ".bb/skills/${name}" { source = "${ponytail}/skills/${name}"; }) [
+          "ponytail"
+          "ponytail-review"
+          "ponytail-audit"
+          "ponytail-debt"
+          "ponytail-gain"
+          "ponytail-help"
+        ]
+      );
+    }
+  ];
   home.packages = [
     bb
     bbFactory
@@ -114,7 +129,10 @@ in
     - Issue や PR を扱う場合は、自動化などで対象と許可された操作について別途事前の許可がある場合を除き、作成・編集・コメント・ラベル操作・状態変更などの前に、対象と文面や変更内容の草稿をチャット欄に出し、ユーザーの承認を待つ。承認された範囲だけを反映する。
     - 自分が作成・取得した一時ファイル、検証用コピー、ブラウザプロファイル、ビルド成果物は自分で管理し、不要になった時点で責任を持って削除する。後片付けをユーザーやOSの自動清掃任せにしない。
     - 一時作業は専用ディレクトリにまとめ、可能なら終了・失敗時に自動で片付ける。終了前に残存物を確認し、継続利用や復旧のため残す場合は場所・理由を報告する。必要な成果は永続保存先へ移し、他の作業で使用中のものや未保存の変更は削除しない。
-  '';
+
+  ''
+  # Ponytail's always-on ruleset is its full level for every bb provider.
+  + builtins.readFile "${ponytail}/AGENTS.md";
   home.file.".bb/skills/bb-factory".source = "${bbFactory}/share/bb/skills/bb-factory";
   home.file.".bb/skills/open-artifacts".source = "${openArtifacts}/share/open-artifacts/skill";
   home.activation.agentWorkspaceTrust = lib.hm.dag.entryAfter [ "writeBoundary" "sharedAgentMcp" ] ''

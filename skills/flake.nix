@@ -15,6 +15,10 @@
       url = "github:nanaism/yomiyasu";
       flake = false;
     };
+    ponytail = {
+      url = "github:DietrichGebert/ponytail";
+      flake = false;
+    };
   };
 
   # Intentionally no child flake.lock: /etc/nixos/flake.lock owns these pins.
