@@ -14,6 +14,7 @@ let
   agy = pkgs.callPackage ../../packages/agy { };
   claude = pkgs.callPackage ../../packages/claude-code { };
   codex = inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.codex;
+  gwscli = pkgs.callPackage ../../packages/gwscli { };
   openArtifacts = pkgs.callPackage ../../packages/open-artifacts { };
   ponytail = inputs.skills.inputs.ponytail;
   merge = ../common/programs/merge-agent-config.py;
@@ -134,6 +135,7 @@ in
   # Ponytail's always-on ruleset is its full level for every bb provider.
   + builtins.readFile "${ponytail}/AGENTS.md";
   home.file.".bb/skills/bb-factory".source = "${bbFactory}/share/bb/skills/bb-factory";
+  home.file.".bb/skills/gwscli".source = "${gwscli}/share/gwscli/skills/gwscli";
   home.file.".bb/skills/open-artifacts".source = "${openArtifacts}/share/open-artifacts/skill";
   home.activation.agentWorkspaceTrust = lib.hm.dag.entryAfter [ "writeBoundary" "sharedAgentMcp" ] ''
     run ${pkgs.python3}/bin/python3 ${merge} \
@@ -162,6 +164,7 @@ in
             agy
             claude
             codex
+            gwscli
             openArtifacts
             pkgs.nodejs_24
             pkgs.git
