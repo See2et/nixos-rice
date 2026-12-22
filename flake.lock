@@ -768,11 +768,11 @@
     "personal-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796309060,
-        "narHash": "sha256-jlA3Somm2/YfFf7ng2DRH5LF4+h0Fq66uu894biH5fU=",
+        "lastModified": 1797929981,
+        "narHash": "sha256-pc0vYf21Ymsf0wViqPX0zoRKuYMutJu/b46qYJjYJNk=",
         "ref": "refs/heads/main",
-        "rev": "f4ff459fdcf97653555ad64d2bed72ba1dfa7b54",
-        "revCount": 49,
+        "rev": "ec342b783b519d48e7526b1694acfd96dc61c62c",
+        "revCount": 51,
         "type": "git",
         "url": "ssh://git@github.com/See2et/agent-skills.git"
       },
