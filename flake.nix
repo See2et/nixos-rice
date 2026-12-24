@@ -463,6 +463,7 @@
               desktop.systemd.user.services.sunshine.environment.LD_LIBRARY_PATH == "/run/opengl-driver/lib";
             assert sunshine.settings.origin_web_ui_allowed == "pc";
             assert !(builtins.elem 47990 desktop.networking.firewall.interfaces.tailscale0.allowedTCPPorts);
+            assert desktop.boot.kernel.sysctl."net.ipv4.ip_local_reserved_ports" == "47984-48010";
             assert desktop.users.users.see2et.linger;
             assert !home.programs.zellij.enable;
             assert self.nixosConfigurations.wsl.config.home-manager.users.nixos.programs.zellij.enable;

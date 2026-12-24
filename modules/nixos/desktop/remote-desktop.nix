@@ -30,6 +30,10 @@ in
 
   systemd.user.services.sunshine.environment.LD_LIBRARY_PATH = "/run/opengl-driver/lib";
 
+  # Keep Linux ephemeral ports from colliding with Sunshine's fixed TCP/UDP ports.
+  boot.kernel.sysctl."net.ipv4.ip_local_reserved_ports" =
+    "${toString (sunshinePort - 5)}-${toString (sunshinePort + 21)}";
+
   networking.firewall.interfaces."tailscale0" = {
     allowedTCPPorts = [
       (sunshinePort - 5)
