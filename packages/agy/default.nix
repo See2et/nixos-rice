@@ -1,16 +1,16 @@
 { pkgs }:
 let
   inherit (pkgs.stdenv) hostPlatform;
-  version = "1.5.29";
-  release = "${version}-4984632496750592";
+  version = "1.6.4";
+  release = "${version}-4620199824064512";
   sources = {
     x86_64-linux = {
       archive = "linux-x64/cli_linux_x64.tar.gz";
-      hash = "sha512-wajaovuop+A9IoHFJL9I/4922D2Pkbjdok2WOLkT7tPJioO8ey0+RsooXOkIvDY6wNBDMqN7U/+iS6uYn4ksJg==";
+      hash = "sha512-7FhEwxMM14uczbEOyb9vbslgkztMw+/nwjxqgLRjVZHSpLPMnY4lxa/gtgrd3KNFLL6mcRK63kLwkkCtXh0ycg==";
     };
     aarch64-darwin = {
       archive = "darwin-arm/cli_mac_arm64.tar.gz";
-      hash = "sha512-Ji8uqt2Xq/J9J6MTJAyDoFF56hkEyFq5RU2MDaE+xP9dxA19Hgzn6hWIBcjBxcasV7VzYRmdEfTs5hiyPaWQtQ==";
+      hash = "sha512-4lD9+7cgNJnmbxUWZoN4pCaVzkUAgIz8K+1XFXnA9WfWb9eRjGB4ICFoVkLPSsHMs3H4eF5bPGm26pe2tDwx6Q==";
     };
   };
   source = sources.${hostPlatform.system};
