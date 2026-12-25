@@ -1,6 +1,11 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
+  # Prefer IPv4 over IPv6 so YouTube/yt-dlp (including VRChat video players) avoids IPv6 bot blocks.
+  environment.etc."gai.conf".text = lib.mkAfter ''
+    precedence ::ffff:0:0/96  100
+  '';
+
   networking.networkmanager = {
     enable = true;
     dispatcherScripts = [
