@@ -76,6 +76,10 @@
     codex-plugins.url = "path:./codex-plugins";
     opencode.url = "github:anomalyco/opencode";
     herdr.url = "github:herdrdev/herdr/v0.9.0";
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -448,7 +452,7 @@
             assert desktop.nix.gc.automatic && desktop.nix.gc.persistent;
             assert desktop.nix.gc.dates == [ "daily" ] && desktop.nix.gc.options == "";
             assert desktop.nix.optimise.automatic && desktop.nix.optimise.dates == [ "weekly" ];
-            assert desktop.boot.loader.grub.configurationLimit == 5;
+            assert desktop.boot.lanzaboote.configurationLimit == 5;
             assert !wsl.nix.gc.automatic && !wsl.nix.optimise.automatic;
             assert !(self.homeConfigurations.wsl.config.systemd.user.timers ? desktop-storage-notification);
             assert !(self.homeConfigurations.darwin.config.systemd.user.timers ? desktop-storage-notification);

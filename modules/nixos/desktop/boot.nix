@@ -1,14 +1,22 @@
-{ ... }:
+{ lib, pkgs, ... }:
 
 {
-  boot.loader.systemd-boot.enable = false;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.efi.efiSysMountPoint = "/boot/efi";
-  boot.loader.grub = {
+  environment.systemPackages = [
+    pkgs.sbctl
+    pkgs.efibootmgr
+  ];
+
+  boot.loader = {
+    grub.enable = false;
+    systemd-boot.enable = lib.mkForce false;
+    efi = {
+      canTouchEfiVariables = true;
+      efiSysMountPoint = "/boot";
+    };
+  };
+
+  boot.lanzaboote = {
     enable = true;
-    efiSupport = true;
-    device = "nodev";
-    useOSProber = true;
-    # efiInstallAsRemovable = true;
+    pkiBundle = "/var/lib/sbctl";
   };
 }

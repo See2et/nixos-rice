@@ -5,7 +5,7 @@ let
 in
 
 {
-  boot.loader.grub.configurationLimit = 5;
+  boot.lanzaboote.configurationLimit = 5;
 
   system.activationScripts.trimNixGenerations.text = ''
     ${trimNixGenerations}/bin/trim-nix-generations \

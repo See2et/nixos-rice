@@ -25,5 +25,6 @@
     ../../hardware-configuration.nix
     inputs.niri.nixosModules.niri
     inputs.nixpkgs-xr.nixosModules.nixpkgs-xr
+    inputs.lanzaboote.nixosModules.lanzaboote
   ];
 }
