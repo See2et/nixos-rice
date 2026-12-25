@@ -23,7 +23,7 @@ sudo git clone https://github.com/See2et/nixos-rice.git /etc/nixos
 cd /etc/nixos
 ```
 
-**NixOS の適用順序は `dry-activate` → `test` → `switch` です。`test` / `switch` と Darwin の activation は実機ユーザーが結果を確認しながら手動で実行してください。** `dry-activate` は Home Manager / Plugin の実適用を検証しないため、`test` 後に Home Manager の成功も確認します。
+**NixOS の適用順序は `dry-activate` → `test` → `switch` です。`test` / `switch` と Darwin の activation は実機ユーザーが結果を確認しながら手動で実行してください。** Home Manager は OS と独立しています。NixOS の `test` 後、Darwin の適用後に[通常ユーザーで別途適用](#日常の更新)してください。
 
 ### Private GitHub の SSH 準備（Desktop / Darwin）
 
@@ -100,7 +100,7 @@ sudo nixos-rebuild switch --flake /etc/nixos#wsl
 
 ### Darwin（macOS）
 
-`flake.nix` の `darwinUser.name` / `darwinUser.home` を実機に合わせます。通常運用は `darwinConfigurations.darwin` を使います（`homeConfigurations.darwin` は評価互換用）。ビルドは実機の `aarch64-darwin` 環境で確認してください。
+`flake.nix` の `darwinUser.name` / `darwinUser.home` を実機に合わせます。OS は `darwinConfigurations.darwin`、ユーザー設定は `homeConfigurations.darwin` で管理します。ビルドは実機の `aarch64-darwin` 環境で確認してください。
 
 初回は通常ユーザーでビルドし、実機ユーザーが手動適用します。`darwin-rebuild` が未導入でもこの手順を使えます。
 
@@ -123,12 +123,23 @@ nix flake check --show-trace
 
 編集する checkout では、初回に Node.js 24 以降で `npm ci` を実行して Husky を有効にします。通常の `git commit` 前に、ステージ済みの Nix / Lua / JSON を `nix fmt` で自動整形し、失敗時はコミットを止めます。部分ステージの未ステージ差分は lint-staged が退避・復元します。全体の確認は引き続き `nix flake check --show-trace`、hook の検証は `npm test` です。
 
-Desktop は各段階の結果を確認します。WSL は `#desktop` を `#wsl` に置き換えます。`test` / `switch` は実機ユーザー専用です。
+初回は通常ユーザーで次を実行し、新しいシェルを開きます。`desktop` は対象に応じて `wsl` / `darwin` に置き換えてください。Plugin 更新前には Codex セッションを終了します。
 
 ```bash
-sudo nixos-rebuild dry-activate --flake path:/etc/nixos#desktop
-sudo nixos-rebuild test --flake path:/etc/nixos#desktop
-sudo nixos-rebuild switch --flake path:/etc/nixos#desktop
+nix run /etc/nixos#homeConfigurations.desktop.config.programs.home-manager.package -- switch -b hm-backup --flake path:/etc/nixos#desktop
+```
+
+- `re status` は稼働中の OS のコミットからの差分と未追跡ファイルを調べ、推奨操作を表示します。
+- `re` は OS に影響する変更がなければ Home Manager を適用します。OS 変更がある場合やリビジョン不明時は手順の表示で止まります。`path:` 指定や未コミットの OS ビルドではリビジョンが不明になることがあります。
+- `re home` は差分にかかわらず、上記と同じ Home Manager の適用を sudo なしで実行します。既存ファイルの退避用に `.hm-backup` を使います。
+- `re os` は`path:/etc/nixos` を使い、NixOS の `dry-activate` / Darwin の `build` だけを実行します。
+
+NixOS では次回の `re` が比較できるよう、変更を Git にコミットしてから `path:` を付けずに次の順で実行します。WSL は `#desktop` を `#wsl` に置き換えます。`test` 後に `re home` の成功を確認してから `switch` します。`test` / `switch` は実機ユーザー専用です。
+
+```bash
+sudo nixos-rebuild dry-activate --flake /etc/nixos#desktop
+sudo nixos-rebuild test --flake /etc/nixos#desktop
+sudo nixos-rebuild switch --flake /etc/nixos#desktop
 ```
 
 Darwin はビルド後、実機ユーザーが手動適用します。

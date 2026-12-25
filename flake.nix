@@ -575,6 +575,22 @@
         {
           formatting = mkFormattingCheck system;
           repo-policy = repoPolicyCheck;
+          rebuild-helper =
+            let
+              pkgs = mkPkgs system;
+            in
+            pkgs.runCommand "rebuild-helper"
+              {
+                nativeBuildInputs = [
+                  pkgs.git
+                  pkgs.python3
+                ];
+              }
+              ''
+                cd ${self}
+                bash tests/rebuild-helper.sh
+                touch "$out"
+              '';
           antidote-cache = antidoteCacheCheck;
           neovim =
             let

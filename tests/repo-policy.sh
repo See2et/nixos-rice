@@ -248,8 +248,14 @@ if [[ -z "$steam_ffmpeg_headless_matches" || -z "$steam_ffmpeg_patch_matches" ||
   fail "modules/nixos/desktop/steam.nix must feed patched ffmpeg-headless into Steam's NVIDIA VA-API closure"
 fi
 
-check_absent "home/wsl/rebuild.nix must not direct-switch re helper" 'programs\.zsh\.zsh-abbr\.abbreviations\.re\s*=\s*"sudo nixos-rebuild (switch|test) --flake /etc/nixos#wsl"' 'rebuild.nix'
-check_present "home/wsl/rebuild.nix must start re helper with dry-activate" 'programs\.zsh\.zsh-abbr\.abbreviations\.re\s*=\s*"sudo nixos-rebuild dry-activate --flake /etc/nixos#wsl"' 'rebuild.nix'
+# The WSL abbreviation was retired. All hosts must use the shared CLI,
+# whose executed commands (including dry-activate/build) are checked in rebuild-helper.sh.
+for platform in linux wsl darwin; do
+  module="$repo_root/home/$platform/rebuild.nix"
+  grep -qF '../common/rebuild.nix' "$module" || fail "$platform must use the shared re helper"
+done
+check_absent "re abbreviations and direct OS activation bypass the shared helper" 'zsh-abbr|rebuild (switch|test)' 'rebuild.nix'
+check_present "re must invoke the pinned Home Manager CLI" 'config.programs.home-manager.package.*bin/home-manager' 'rebuild.nix'
 
 if [[ $failures -gt 0 ]]; then
   report "Policy checks failed: $failures"
