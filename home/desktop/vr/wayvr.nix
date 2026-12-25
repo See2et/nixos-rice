@@ -1,7 +1,7 @@
 {
   inputs,
   lib,
-  osConfig,
+  wivrnPackage,
   pkgs,
   ...
 }:
@@ -25,7 +25,7 @@ let
     name = "wayvr-openxr";
     runtimeInputs = [ wayvrPackage ];
     text = ''
-      export XR_RUNTIME_JSON=${osConfig.services.wivrn.package}/share/openxr/1/openxr_wivrn.json
+      export XR_RUNTIME_JSON=${wivrnPackage}/share/openxr/1/openxr_wivrn.json
       exec ${wayvrPackage}/bin/wayvr --openxr --show "$@"
     '';
   };

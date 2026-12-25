@@ -4,7 +4,12 @@
 # GUARDRAIL: This file must NOT contain boot.loader, hardware.nvidia,
 # services.displayManager, wsl.*, or any platform-specific options.
 
-{ lib, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -13,6 +18,8 @@
     ./nixos-repo-permissions.nix
     ./ssh.nix
   ];
+
+  system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
   # --- Nix daemon settings ---
   nix.settings.experimental-features = [

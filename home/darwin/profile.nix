@@ -1,5 +1,3 @@
-# Canonical Darwin Home Manager profile shared by darwinConfigurations and
-# compatibility-only homeConfigurations.
 { darwinUser, ... }:
 {
   imports = [

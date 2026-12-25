@@ -297,6 +297,8 @@
 
       opencodePackageDarwin = opencodePkgsDarwin.opencode;
 
+      desktopHost = import ./hosts/desktop { inherit inputs dmsPackage; };
+
       darwinHomeProfile = ./home/darwin/profile.nix;
 
       darwinHomeExtraSpecialArgs = {
@@ -312,19 +314,13 @@
       nixosConfigurations = {
         desktop = nixpkgs.lib.nixosSystem {
           system = linuxSystem;
-          specialArgs = {
-            inherit inputs;
-            inherit dmsPackage;
-            opencodePackage = opencodePackageLinux;
-          };
-          modules = [
-            ./hosts/desktop
-          ];
+          specialArgs = { inherit inputs; };
+          modules = [ desktopHost.nixosModule ];
         };
 
         wsl = nixpkgs.lib.nixosSystem {
           system = linuxSystem;
-          specialArgs = { inherit inputs opencodePackageWsl; };
+          specialArgs = { inherit inputs; };
           modules = [
             ./hosts/wsl
           ];
@@ -335,7 +331,7 @@
         darwin = nix-darwin.lib.darwinSystem {
           system = darwinSystem;
           specialArgs = {
-            inherit inputs darwinUser opencodePackageDarwin;
+            inherit inputs darwinUser;
           };
           modules = [
             ./hosts/darwin
@@ -344,6 +340,37 @@
       };
 
       homeConfigurations = {
+        desktop = home-manager.lib.homeManagerConfiguration {
+          pkgs = self.nixosConfigurations.desktop.pkgs;
+          modules = [
+            ./home/desktop/profile.nix
+            { i18n.glibcLocales = self.nixosConfigurations.desktop.config.i18n.glibcLocales; }
+          ];
+          extraSpecialArgs = desktopHost.extraSpecialArgs // {
+            inherit inputs;
+            hostId = "desktop";
+            isDarwin = false;
+            rustToolchain = self.nixosConfigurations.desktop.pkgs.rustc;
+            opencodePackage = opencodePackageLinux;
+            wivrnPackage = self.nixosConfigurations.desktop.config.services.wivrn.package;
+          };
+        };
+
+        wsl = home-manager.lib.homeManagerConfiguration {
+          pkgs = self.nixosConfigurations.wsl.pkgs;
+          modules = [
+            ./home/wsl/profile.nix
+            { i18n.glibcLocales = self.nixosConfigurations.wsl.config.i18n.glibcLocales; }
+          ];
+          extraSpecialArgs = {
+            inherit inputs;
+            hostId = "wsl";
+            isDarwin = false;
+            rustToolchain = self.nixosConfigurations.wsl.pkgs.rustc;
+            opencodePackage = opencodePackageWsl;
+          };
+        };
+
         darwin = home-manager.lib.homeManagerConfiguration {
           pkgs = pkgsDarwin;
           modules = [
@@ -369,13 +396,12 @@
             let
               pkgs = mkPkgs system;
               desktop = self.nixosConfigurations.desktop.config;
-              home = desktop.home-manager.users.see2et;
+              home = self.homeConfigurations.desktop.config;
             in
             assert desktop.users.users.see2et.linger;
             assert !(self.nixosConfigurations.wsl.config.systemd.services ? bb-tailnet);
-            assert !(self.nixosConfigurations.wsl.config.home-manager.users.nixos.systemd.user.services ? bb);
-            assert
-              !(self.darwinConfigurations.darwin.config.home-manager.users.see2et.systemd.user.services ? bb);
+            assert !(self.homeConfigurations.wsl.config.systemd.user.services ? bb);
+            assert !(self.homeConfigurations.darwin.config.systemd.user.services ? bb);
             assert builtins.elem "default.target" home.systemd.user.services.bb.Install.WantedBy;
             pkgs.runCommand "bb-config-check" { nativeBuildInputs = [ pkgs.python3 ]; } ''
               python3 -B ${self}/tests/bb.py
@@ -407,7 +433,7 @@
           niriPipWorkspaceFollowerCheck =
             let
               service =
-                self.nixosConfigurations.desktop.config.home-manager.users.see2et.systemd.user.services.niri-pip-workspace-follower.Service;
+                self.homeConfigurations.desktop.config.systemd.user.services.niri-pip-workspace-follower.Service;
             in
             assert service.Restart == "always";
             assert service.RestartSec == 1;
@@ -416,7 +442,7 @@
             let
               pkgs = mkPkgs system;
               desktop = self.nixosConfigurations.desktop.config;
-              home = desktop.home-manager.users.see2et;
+              home = self.homeConfigurations.desktop.config;
               wsl = self.nixosConfigurations.wsl.config;
             in
             assert desktop.nix.gc.automatic && desktop.nix.gc.persistent;
@@ -424,12 +450,8 @@
             assert desktop.nix.optimise.automatic && desktop.nix.optimise.dates == [ "weekly" ];
             assert desktop.boot.loader.grub.configurationLimit == 5;
             assert !wsl.nix.gc.automatic && !wsl.nix.optimise.automatic;
-            assert !(wsl.home-manager.users.nixos.systemd.user.timers ? desktop-storage-notification);
-            assert
-              !(
-                self.darwinConfigurations.darwin.config.home-manager.users.see2et.systemd.user.timers
-                ? desktop-storage-notification
-              );
+            assert !(self.homeConfigurations.wsl.config.systemd.user.timers ? desktop-storage-notification);
+            assert !(self.homeConfigurations.darwin.config.systemd.user.timers ? desktop-storage-notification);
             assert
               home.systemd.user.services.desktop-storage-notification.Unit.Requisite == [
                 "graphical-session.target"
@@ -452,7 +474,7 @@
             let
               pkgs = mkPkgs system;
               desktop = self.nixosConfigurations.desktop.config;
-              home = desktop.home-manager.users.see2et;
+              home = self.homeConfigurations.desktop.config;
               sunshine = desktop.services.sunshine;
             in
             assert sunshine.enable && !sunshine.openFirewall && !sunshine.capSysAdmin;
@@ -466,7 +488,7 @@
             assert desktop.boot.kernel.sysctl."net.ipv4.ip_local_reserved_ports" == "47984-48010";
             assert desktop.users.users.see2et.linger;
             assert !home.programs.zellij.enable;
-            assert self.nixosConfigurations.wsl.config.home-manager.users.nixos.programs.zellij.enable;
+            assert self.homeConfigurations.wsl.config.programs.zellij.enable;
             pkgs.runCommand "remote-development-check"
               {
                 nativeBuildInputs = [
@@ -625,12 +647,12 @@
         pi = builtins.head (
           builtins.filter (
             p: nixpkgs.lib.hasPrefix "pi-configured-" (p.name or "")
-          ) self.nixosConfigurations.desktop.config.home-manager.users.see2et.home.packages
+          ) self.homeConfigurations.desktop.config.home.packages
         );
         herdr = inputs.herdr.packages.${linuxSystem}.default;
         herdr-home =
           let
-            home = self.nixosConfigurations.desktop.config.home-manager.users.see2et;
+            home = self.homeConfigurations.desktop.config;
           in
           builtins.head (builtins.filter (p: (p.name or "") == "herdr-home") home.home.packages);
         home-preview = builtins.head (

@@ -4,7 +4,6 @@
 
 {
   inputs,
-  opencodePackageWsl,
   pkgs,
   ...
 }:
@@ -16,36 +15,10 @@
     # WSL-only system settings (nix-ld, allowUnsupportedSystem, usbip)
     ../../modules/nixos/wsl
     inputs.nixos-wsl.nixosModules.default
-    # Home Manager integration
-    inputs.home-manager.nixosModules.home-manager
   ];
 
   # WSL-specific configuration
   wsl.enable = true;
   users.users.nixos.shell = pkgs.zsh;
   system.stateVersion = "25.11";
-
-  # Home Manager configuration
-  home-manager.useGlobalPkgs = true;
-  home-manager.useUserPackages = true;
-  home-manager.backupFileExtension = "hm-backup";
-  home-manager.overwriteBackup = true;
-  home-manager.users.nixos = {
-    imports = [
-      ../../home/common
-      ../../home/linux
-      ../../home/wsl
-    ];
-    home.username = "nixos";
-    home.homeDirectory = "/home/nixos";
-    home.stateVersion = "25.11";
-    programs.home-manager.enable = true;
-  };
-  home-manager.extraSpecialArgs = {
-    inherit inputs;
-    isDarwin = false;
-    hostId = "wsl";
-    rustToolchain = pkgs.rustc;
-    opencodePackage = opencodePackageWsl;
-  };
 }
