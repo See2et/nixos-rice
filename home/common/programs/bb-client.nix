@@ -6,7 +6,7 @@
 }:
 let
   darwin = pkgs.stdenv.hostPlatform.isDarwin;
-  url = if darwin then "https://nixos.taile209b8.ts.net:38886" else "http://127.0.0.1:38886";
+  url = if darwin then "https://nixos-1.taile209b8.ts.net:38886" else "http://127.0.0.1:38886";
   directory =
     if darwin then
       "${config.home.homeDirectory}/Library/Application Support/bb"

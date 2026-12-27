@@ -183,7 +183,7 @@ Moshは画像転送や高度なkeyboard protocolを通常のローカルTerminal
 Desktop は bb 0.50.1 の user service（server + local host）と agy 1.5.16 を持ち、Codex / Claude Code / Antigravity (`agy acp`) を実行する。Desktop と Apple Silicon Mac には同じ版の公式 client を配布する（Linux client は upstream alpha）。Mac に常駐 server は作らない。初回の client 接続先だけを設定し、以後の Server メニューの選択は保持する。
 
 - Desktop: `http://127.0.0.1:38886`
-- Mac / tailnet: `https://nixos.taile209b8.ts.net:38886`
+- Mac / tailnet: `https://nixos-1.taile209b8.ts.net:38886`
 - 既存 client の接続先が残っている場合: Server → Add Server で上記 URL を追加する。
 
 適用は [README](../README.md#desktopnixos) の手順どおりユーザーが行う。Tailscale の HTTPS Certificates を有効にしておく。Serve は 38886 だけを追加し、8443 等の既存ルートを変更しない。競合や同ポートの Funnel を検出すると停止する。**bb は shell / file 操作ができるため、このポートへの tailnet ACL は信頼する本人・端末に限定する。** 独立したアプリ認証を追加した構成ではない。Funnel や public firewall port は開かない。

@@ -1,15 +1,16 @@
 { pkgs }:
 let
   inherit (pkgs.stdenv) hostPlatform;
-  version = "1.0.6.1026726559";
   # shortcut: upstream serves unversioned URLs; update version and hashes together when bumping.
   sources = {
     x86_64-linux = {
       platform = "linux";
-      hash = "sha256-RDpJBcUh3xhISAX+bnicAqv3lDW0rI/qMhnrOjEVsdU=";
+      version = "1.0.24.1047115588";
+      hash = "sha256-DfUjBIlJinOYP94/FnEGjoAb7iHvk/xk3G4YbJAvAVA=";
     };
     aarch64-darwin = {
       platform = "macos_silicon";
+      version = "1.0.6.1026726559";
       hash = "sha256-Cpxu6ng6LJEaV2dywCJIhIpfRGv8dztouaUoIklfjEE=";
     };
   };
@@ -17,7 +18,7 @@ let
 in
 pkgs.stdenv.mkDerivation {
   pname = "gwscli";
-  inherit version;
+  inherit (source) version;
 
   src = pkgs.fetchurl {
     url = "https://dl.google.com/workspace-cli/${source.platform}/gwscli";

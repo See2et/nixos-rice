@@ -25,7 +25,7 @@ bb = load("configure_bb", "home/desktop/scripts/configure-bb.py")
 
 
 class PluginTests(unittest.TestCase):
-    source = "path:/home/test/ghq/github.com/see2et/miloa-management"
+    source = f"path:{ROOT}/tests"
     manifest = {"plugins": [
         {"id": "tasks", "source": "builtin:tasks"},
         {"id": "miloa-management", "source": source},
@@ -58,7 +58,9 @@ class PluginTests(unittest.TestCase):
             return {}
 
         with patch.object(bb, "cli", side_effect=cli):
-            bb.configure(self.manifest)
+            missing = {"id": "mentor", "source": f"path:{ROOT}/missing-mentor"}
+            bb.configure({**self.manifest, "plugins": [missing, *self.manifest["plugins"]]})
+            self.assertNotIn(("plugin", "install", missing["source"], "--yes"), writes)
             self.assertEqual(plugins["tasks"]["source"], "builtin:tasks")
             self.assertEqual(plugins["miloa-management"]["source"], self.source)
             self.assertEqual(plugins["other"], {

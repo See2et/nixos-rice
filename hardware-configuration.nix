@@ -27,21 +27,12 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/f747d87c-6b5d-46ab-9cbd-00e8555f104e";
+    device = "/dev/disk/by-uuid/4a3ba7ed-518e-4993-9879-68f30acee2b1";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/9811-A225";
-    fsType = "vfat";
-    options = [
-      "fmask=0022"
-      "dmask=0022"
-    ];
-  };
-
-  fileSystems."/boot/efi" = {
-    device = "/dev/disk/by-uuid/DEA4-8CEF";
+    device = "/dev/disk/by-uuid/AC28-24F7";
     fsType = "vfat";
     options = [
       "fmask=0077"

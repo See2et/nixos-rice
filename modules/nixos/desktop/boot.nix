@@ -8,7 +8,7 @@
 
   boot.loader = {
     grub.enable = false;
-    systemd-boot.enable = lib.mkForce false;
+    systemd-boot.enable = lib.mkForce true;
     efi = {
       canTouchEfiVariables = true;
       efiSysMountPoint = "/boot";
@@ -16,7 +16,7 @@
   };
 
   boot.lanzaboote = {
-    enable = true;
+    enable = false;
     pkiBundle = "/var/lib/sbctl";
   };
 }

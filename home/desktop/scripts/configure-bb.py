@@ -55,8 +55,12 @@ def configure(manifest):
 
     for plugin in manifest["plugins"]:
         existing = plugins.get(plugin["id"])
-        if existing is None or existing.get("source") != plugin["source"]:
-            cli("plugin", "install", plugin["source"], "--yes")
+        source = plugin["source"]
+        if source.startswith("path:") and not Path(source.removeprefix("path:")).is_dir():
+            print(f"warning: skipping {plugin['id']}: missing directory {source}", file=sys.stderr)
+            continue
+        if existing is None or existing.get("source") != source:
+            cli("plugin", "install", source, "--yes")
         elif not existing["enabled"]:
             cli("plugin", "enable", plugin["id"])
 

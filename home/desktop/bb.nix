@@ -31,7 +31,7 @@ let
   );
   settings = pkgs.writeText "bb-settings.json" (
     builtins.toJSON {
-      config.BB_APP_URL = "https://nixos.taile209b8.ts.net:38886";
+      config.BB_APP_URL = "https://nixos-1.taile209b8.ts.net:38886";
       sharedSkillRoots = {
         user = [ ".agents/skills" ];
         project = [ ".agents/skills" ];
