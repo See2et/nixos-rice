@@ -11,8 +11,8 @@
   popupTransparency = t.opacity.overlay;
   cornerRadius = t.radii.lg;
 
-  fontFamily = "FiraCode Nerd Font";
-  monoFontFamily = "FiraCode Nerd Font";
+  fontFamily = t.typography.uiFont;
+  monoFontFamily = t.typography.monoFont;
   fontScale = 1.0;
   iconThemeDark = "Papirus-Dark";
   iconThemeLight = "Papirus";
@@ -38,7 +38,8 @@
   blurBorderEnabled = true;
   blurBorderColor = "custom";
   blurBorderCustomColor = t.colors.border;
-  blurBorderOpacity = 0.7;
+  blurBorderOpacity = 0.35;
+  barElevationEnabled = false;
   gtkThemingEnabled = false;
   qtThemingEnabled = false;
   terminalsAlwaysDark = true;
@@ -65,7 +66,6 @@
       showOnLastDisplay = true;
       leftWidgets = [
         "workspaceSwitcher"
-        "focusedWindow"
       ];
       centerWidgets = [
         "music"
@@ -73,27 +73,27 @@
       ];
       rightWidgets = [
         "systemTray"
-        "clipboard"
-        "cpuUsage"
-        "memUsage"
-        "codexUsage"
-        "privacyIndicator"
         "notificationButton"
         "controlCenterButton"
       ];
-      spacing = t.spacing.sm;
+      spacing = t.spacing.md;
       innerPadding = t.spacing.sm;
-      bottomGap = t.spacing.md;
-      transparency = t.opacity.panel;
-      widgetTransparency = 1.0;
+      bottomGap = 0;
+      shadowIntensity = 0;
+      transparency = 0.0;
+      widgetTransparency = 0.92;
       squareCorners = false;
       noBackground = false;
-      borderEnabled = true;
-      borderColor = "surfaceText";
-      borderOpacity = 1.0;
+      borderEnabled = false;
+      borderColor = "outline";
+      borderOpacity = 0.35;
       borderThickness = 1;
-      fontScale = 1.0;
-      iconScale = 1.0;
+      widgetOutlineEnabled = true;
+      widgetOutlineColor = "outline";
+      widgetOutlineOpacity = 0.45;
+      widgetOutlineThickness = 1;
+      fontScale = 0.92;
+      iconScale = 0.92;
       autoHide = false;
       openOnOverview = false;
       visible = true;
@@ -107,13 +107,13 @@
   ];
   showLauncherButton = false;
   showWorkspaceSwitcher = true;
-  showFocusedWindow = true;
+  showFocusedWindow = false;
   showWeather = false;
   weatherEnabled = false;
   showMusic = true;
-  showClipboard = true;
-  showCpuUsage = true;
-  showMemUsage = true;
+  showClipboard = false;
+  showCpuUsage = false;
+  showMemUsage = false;
   showCpuTemp = false;
   showGpuTemp = false;
   showSystemTray = true;
@@ -121,7 +121,7 @@
   showNotificationButton = true;
   showBattery = false;
   showControlCenterButton = true;
-  showPrivacyButton = true;
+  showPrivacyButton = false;
   privacyShowMicIcon = true;
   privacyShowCameraIcon = true;
   privacyShowScreenShareIcon = true;
@@ -199,15 +199,16 @@
   lockPamExternallyManaged = true;
   lockPamPath = "/etc/pam.d/dankshell";
   lockScreenShowPowerActions = false;
-  lockScreenShowSystemIcons = true;
+  lockScreenShowSystemIcons = false;
   lockScreenShowTime = true;
   lockScreenShowDate = true;
-  lockScreenShowProfileImage = true;
+  lockScreenShowProfileImage = false;
   lockScreenShowPasswordField = true;
   lockScreenShowMediaPlayer = false;
   lockScreenPowerOffMonitorsOnLock = false;
+  lockScreenInactiveColor = t.colors.background;
   lockScreenNotificationMode = 1;
-  lockScreenFontFamily = "FiraCode Nerd Font";
+  lockScreenFontFamily = t.typography.uiFont;
   lockScreenWallpaperPath = wallpaper;
   lockScreenWallpaperFillMode = "Fill";
   loginctlLockIntegration = true;

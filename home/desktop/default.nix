@@ -1,4 +1,7 @@
-{ lib, ... }:
+{ config, lib, ... }:
+let
+  t = config.desktop.ui.tokens;
+in
 {
   imports = [
     ./dank-material-shell.nix
@@ -34,14 +37,50 @@
           italic.family = "FiraCode Nerd Font Mono";
           bold_italic.family = "FiraCode Nerd Font Mono";
         };
-        window.opacity = 0.9;
-        window.padding.x = 2;
-        colors.transparent_background_colors = true;
-        colors.draw_bold_text_with_bright_colors = false;
-        colors.primary.foreground = "#bac2de";
-        colors.primary.bright_foreground = "#bac2de";
-        colors.normal.white = "#aeb7d6";
-        colors.bright.white = "#9aa4c6";
+        window = {
+          opacity = 0.9;
+          padding = {
+            x = 10;
+            y = 8;
+          };
+        };
+        colors = {
+          transparent_background_colors = true;
+          draw_bold_text_with_bright_colors = false;
+          primary = {
+            background = t.colors.background;
+            foreground = t.colors.foreground;
+            bright_foreground = "#fbf8f4";
+          };
+          cursor = {
+            text = t.colors.background;
+            cursor = t.colors.accent;
+          };
+          selection = {
+            text = t.colors.foreground;
+            background = "#24345c";
+          };
+          normal = {
+            black = t.colors.surface;
+            red = t.colors.danger;
+            green = t.colors.success;
+            yellow = t.colors.warning;
+            blue = t.colors.accent;
+            magenta = t.colors.lavender;
+            cyan = t.colors.info;
+            white = "#d9d1c7";
+          };
+          bright = {
+            black = t.colors.muted;
+            red = "#ff8a93";
+            green = "#9ae8da";
+            yellow = "#f5cf8f";
+            blue = "#a9c3ff";
+            magenta = "#f7b0be";
+            cyan = "#b4ecff";
+            white = "#fbf8f4";
+          };
+        };
       };
     };
 

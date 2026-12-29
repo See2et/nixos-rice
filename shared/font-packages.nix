@@ -1,6 +1,7 @@
 { pkgs }:
 with pkgs;
 [
+  inter
   nerd-fonts.fira-code
   nerd-fonts.symbols-only
   texlivePackages.haranoaji

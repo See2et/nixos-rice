@@ -97,7 +97,7 @@ in
       layer-rules = [
         {
           matches = [
-            { namespace = "^wallpaper$"; }
+            { namespace = "^(wallpaper|quickshell)$"; }
           ];
           place-within-backdrop = true;
         }
@@ -155,18 +155,102 @@ in
       ];
 
       layout = {
-        gaps = 10;
+        gaps = 14;
         background-color = "transparent";
         focus-ring = {
-          width = 3.0;
-          active.color = "#00d4ff80";
-          inactive.color = "#44495080";
-          urgent.color = "#ffcc6680";
+          width = 2.0;
+          active.color = "${t.colors.accent}cc";
+          inactive.color = "${t.colors.border}66";
+          urgent.color = "${t.colors.warning}cc";
+        };
+        shadow = {
+          enable = true;
+          softness = 32;
+          spread = 3;
+          offset = {
+            x = 0;
+            y = 8;
+          };
+          color = "#00000080";
+          inactive-color = "#00000048";
+        };
+        tab-indicator = {
+          width = 4;
+          gap = 4;
+          corner-radius = 999;
+          active.color = t.colors.accent;
+          inactive.color = "${t.colors.border}aa";
+          urgent.color = t.colors.warning;
         };
       };
 
       overview = {
-        "backdrop-color" = "transparent";
+        zoom = 0.55;
+        "backdrop-color" = "#141312cc";
+        workspace-shadow = {
+          enable = false;
+        };
+      };
+
+      animations = {
+        workspace-switch.kind.spring = {
+          damping-ratio = 0.92;
+          stiffness = 950;
+          epsilon = 0.0001;
+        };
+        horizontal-view-movement.kind.spring = {
+          damping-ratio = 0.92;
+          stiffness = 950;
+          epsilon = 0.0001;
+        };
+        window-movement.kind.spring = {
+          damping-ratio = 0.92;
+          stiffness = 950;
+          epsilon = 0.0001;
+        };
+        overview-open-close.kind.spring = {
+          damping-ratio = 0.92;
+          stiffness = 950;
+          epsilon = 0.0001;
+        };
+        window-open = {
+          kind.easing = {
+            duration-ms = 180;
+            curve = "ease-out-expo";
+          };
+          custom-shader = ''
+            vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                float p = niri_clamped_progress;
+                float scale = mix(0.96, 1.0, p);
+                vec3 coords = vec3((coords_geo.xy - vec2(0.5)) / scale + vec2(0.5), 1.0);
+                if (coords.x < 0.0 || coords.x > 1.0 || coords.y < 0.0 || coords.y > 1.0) {
+                    return vec4(0.0);
+                }
+                vec3 coords_tex = niri_geo_to_tex * coords;
+                vec4 color = texture2D(niri_tex, coords_tex.st);
+                return color * p;
+            }
+          '';
+        };
+        window-close = {
+          kind.easing = {
+            duration-ms = 160;
+            curve = "ease-out-quad";
+          };
+          custom-shader = ''
+            vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                float p = 1.0 - niri_clamped_progress;
+                float scale = mix(0.96, 1.0, p);
+                vec3 coords = vec3((coords_geo.xy - vec2(0.5)) / scale + vec2(0.5), 1.0);
+                if (coords.x < 0.0 || coords.x > 1.0 || coords.y < 0.0 || coords.y > 1.0) {
+                    return vec4(0.0);
+                }
+                vec3 coords_tex = niri_geo_to_tex * coords;
+                vec4 color = texture2D(niri_tex, coords_tex.st);
+                return color * p;
+            }
+          '';
+        };
       };
 
       spawn-at-startup = [

@@ -12,8 +12,8 @@
         "serif"
       ];
       sansSerif = [
+        "Inter"
         "Harano Aji Gothic"
-        "FiraCode Nerd Font"
         "Noto Sans CJK JP"
         "Noto Sans CJK KR"
         "Noto Sans CJK SC"

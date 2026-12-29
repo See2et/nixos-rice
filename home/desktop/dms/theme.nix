@@ -1,10 +1,10 @@
 { t }:
 builtins.toJSON {
   dark = {
-    name = "see2et Graphite Cyan";
+    name = "see2et Warm Obsidian Blue";
     primary = t.colors.accent;
     primaryText = t.colors.background;
-    primaryContainer = "#004d5c";
+    primaryContainer = "#24345c";
     secondary = t.colors.lavender;
     surface = t.colors.surface;
     surfaceText = t.colors.foreground;
@@ -25,27 +25,27 @@ builtins.toJSON {
     matugen_type = "scheme-tonal-spot";
   };
   light = {
-    name = "see2et Graphite Cyan Light";
-    primary = "#008fb8";
+    name = "see2et Warm Obsidian Blue Light";
+    primary = "#3b6fd8";
     primaryText = "#ffffff";
-    primaryContainer = "#b9e9f5";
-    secondary = "#625ea8";
-    surface = "#f5f7fa";
-    surfaceText = "#1b1b1d";
-    surfaceVariant = "#dde1e6";
-    surfaceVariantText = "#444950";
-    surfaceTint = "#008fb8";
-    background = "#eef1f5";
-    backgroundText = "#1b1b1d";
-    outline = "#6a717b";
+    primaryContainer = "#d6e2ff";
+    secondary = "#b85468";
+    surface = "#f7f4f0";
+    surfaceText = "#1d1b1a";
+    surfaceVariant = "#e6e0d9";
+    surfaceVariantText = "#524c47";
+    surfaceTint = "#3b6fd8";
+    background = "#efeae4";
+    backgroundText = "#1d1b1a";
+    outline = "#7d746d";
     surfaceContainerLowest = "#ffffff";
-    surfaceContainerLow = "#f4f6f8";
-    surfaceContainer = "#e8ebef";
-    surfaceContainerHigh = "#dde1e6";
-    surfaceContainerHighest = "#cfd4da";
+    surfaceContainerLow = "#f7f4f0";
+    surfaceContainer = "#efeae4";
+    surfaceContainerHigh = "#e6e0d9";
+    surfaceContainerHighest = "#dbd3ca";
     error = "#ba1a1a";
     warning = "#8a5a00";
-    info = "#006878";
+    info = "#1f6a8a";
     matugen_type = "scheme-tonal-spot";
   };
 }

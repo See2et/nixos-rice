@@ -48,25 +48,27 @@ in
 
   config.desktop.ui.tokens = {
     colors = {
-      background = "#1b1b1d";
-      surface = "#242526";
-      surfaceElevated = "#2b2d30";
-      foreground = "#e3e3e3";
-      muted = "#525860";
-      border = "#444950";
-      accent = "#00d4ff";
-      danger = "#fa383e";
-      success = "#00a400";
-      warning = "#ffcc66";
-      info = "#99ffdd";
-      lavender = "#b4befe";
-      overlay = "#121315";
+      background = "#141312";
+      surface = "#1d1b1a";
+      surfaceElevated = "#262321";
+      foreground = "#f2ece4";
+      muted = "#736b65";
+      border = "#3a3532";
+      accent = "#7aa2f7";
+      danger = "#f36d78";
+      success = "#73daca";
+      warning = "#e8b86d";
+      info = "#89ddff";
+      lavender = "#f08c9e";
+      overlay = "#0e0d0c";
       transparent = "#00000000";
     };
 
     typography = {
-      family = ''"FiraCode Nerd Font", "Noto Sans CJK JP", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif'';
-      iconFamily = ''"FiraCode Nerd Font", "Symbols Nerd Font Mono", "Noto Color Emoji", sans-serif'';
+      uiFont = "Inter";
+      monoFont = "FiraCode Nerd Font";
+      family = ''"Inter", "Harano Aji Gothic", "Noto Sans CJK JP", "Noto Sans CJK SC", "Noto Color Emoji", sans-serif'';
+      iconFamily = ''"Inter", "Symbols Nerd Font Mono", "Noto Color Emoji", sans-serif'';
       monoFamily = ''"FiraCode Nerd Font", "Noto Sans CJK JP", "Noto Sans CJK SC", monospace'';
       size = {
         sm = 12;
@@ -77,8 +79,8 @@ in
 
     radii = {
       sm = 4;
-      md = 6;
-      lg = 10;
+      md = 8;
+      lg = 14;
       pill = 999;
     };
 
@@ -93,7 +95,7 @@ in
     };
 
     opacity = {
-      panel = 0.95;
+      panel = 0.90;
       overlay = 0.92;
       dim = 0.35;
     };

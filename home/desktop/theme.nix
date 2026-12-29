@@ -18,6 +18,10 @@ in
 
   gtk = {
     enable = true;
+    font = {
+      name = "Inter";
+      size = 10;
+    };
     theme = {
       name = mkForce gtkTheme;
       package = mkForce pkgs.adw-gtk3;

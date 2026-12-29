@@ -51,7 +51,7 @@ let
       configVersion = 3;
       isLightMode = false;
       wallpaperPath = wallpaper;
-      wallpaperCyclingEnabled = true;
+      wallpaperCyclingEnabled = false;
       wallpaperCyclingMode = "interval";
       wallpaperCyclingInterval = 1200;
       weatherLocation = "Kanagawa, Japan";
@@ -110,7 +110,8 @@ in
         $DRY_RUN_CMD ${pkgs.jq}/bin/jq \
           --arg location "Kanagawa, Japan" \
           --arg coordinates "35.4478,139.6425" \
-          '.weatherLocation = $location | .weatherCoordinates = $coordinates' \
+          --arg wallpaper "${wallpaper}" \
+          '.weatherLocation = $location | .weatherCoordinates = $coordinates | .wallpaperPath = $wallpaper | .wallpaperCyclingEnabled = false' \
           "$session_path"
       else
         session_tmp=""
@@ -119,7 +120,8 @@ in
         ${pkgs.jq}/bin/jq \
           --arg location "Kanagawa, Japan" \
           --arg coordinates "35.4478,139.6425" \
-          '.weatherLocation = $location | .weatherCoordinates = $coordinates' \
+          --arg wallpaper "${wallpaper}" \
+          '.weatherLocation = $location | .weatherCoordinates = $coordinates | .wallpaperPath = $wallpaper | .wallpaperCyclingEnabled = false' \
           "$session_path" > "$session_tmp"
         ${pkgs.coreutils}/bin/chmod 0600 "$session_tmp"
         ${pkgs.coreutils}/bin/mv -f "$session_tmp" "$session_path"
