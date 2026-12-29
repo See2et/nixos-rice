@@ -1,6 +1,6 @@
 { dms }:
 {
-  "Ctrl+Space".action.spawn = [
+  "Mod+Space".action.spawn = [
     dms
     "ipc"
     "call"
