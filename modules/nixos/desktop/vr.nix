@@ -33,6 +33,8 @@ let
       external_drivers = null;
     }
   );
+  # shortcut: assumes primary desktop user see2et is UID 1000; update if UID becomes configurable
+  vrchatCgroupRel = "user.slice/user-1000.slice/user@1000.service/vrchat.slice";
   vrchatWivrn = pkgs.writeShellApplication {
     name = "vrchat-wivrn";
     text = ''
@@ -74,6 +76,87 @@ in
   environment = {
     systemPackages = [ vrchatWivrn ];
     pathsToLink = [ "/share/wivrn" ];
+  };
+
+  # Steam's pressure-vessel drops /etc/gai.conf; isolate VRChat's Steam scope into a dedicated slice.
+  systemd.user.units."app-steam-app438100-.scope" = {
+    overrideStrategy = "asDropin";
+    text = ''
+      [Scope]
+      Slice=vrchat.slice
+    '';
+  };
+
+  systemd.user.slices.vrchat = {
+    description = "VRChat Steam scope slice (IPv4-only external egress)";
+    wantedBy = [ "default.target" ];
+  };
+
+  systemd.services.vrchat-ipv4-only = {
+    description = "Reject external IPv6 egress for VRChat cgroup so yt-dlp falls back to IPv4";
+    wantedBy = [
+      "multi-user.target"
+      "firewall.service"
+      "user@1000.service"
+    ];
+    after = [
+      "firewall.service"
+      "user@1000.service"
+    ];
+    partOf = [
+      "firewall.service"
+      "user@1000.service"
+    ];
+    path = [
+      pkgs.iptables
+      pkgs.coreutils
+      pkgs.systemd
+    ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = pkgs.writeShellScript "vrchat-ipv4-only-start" ''
+        set -eu
+        cgroup_rel="${vrchatCgroupRel}"
+        cgroup_fs="/sys/fs/cgroup/$cgroup_rel"
+
+        ip6tables -w -D OUTPUT -j vrchat-ipv4-only 2>/dev/null || true
+        ip6tables -w -F vrchat-ipv4-only 2>/dev/null || true
+        ip6tables -w -X vrchat-ipv4-only 2>/dev/null || true
+
+        # Skip cleanly at early boot before user@1000.service starts.
+        if ! [ -d "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service" ]; then
+          exit 0
+        fi
+
+        if ! [ -d "$cgroup_fs" ]; then
+          systemctl --machine=see2et@.host --user daemon-reload 2>/dev/null || true
+          systemctl --machine=see2et@.host --user start vrchat.slice 2>/dev/null || true
+        fi
+
+        for _ in $(seq 1 30); do
+          [ -d "$cgroup_fs" ] && break
+          sleep 0.2
+        done
+
+        if ! [ -d "$cgroup_fs" ]; then
+          echo "vrchat.slice cgroup not found: $cgroup_fs" >&2
+          exit 1
+        fi
+
+        ip6tables -w -N vrchat-ipv4-only
+        ip6tables -w -A vrchat-ipv4-only -m cgroup --path "$cgroup_rel" -p tcp ! -d ::1/128 -j REJECT --reject-with tcp-reset
+        ip6tables -w -A vrchat-ipv4-only -m cgroup --path "$cgroup_rel" ! -d ::1/128 -j REJECT --reject-with icmp6-adm-prohibited
+        ip6tables -w -I OUTPUT 1 -j vrchat-ipv4-only
+      '';
+      ExecStop = pkgs.writeShellScript "vrchat-ipv4-only-stop" ''
+        set -u
+        ip6tables -w -D OUTPUT -j vrchat-ipv4-only 2>/dev/null || true
+        ip6tables -w -F vrchat-ipv4-only 2>/dev/null || true
+        ip6tables -w -X vrchat-ipv4-only 2>/dev/null || true
+        exit 0
+      '';
+    };
   };
 
   services.avahi.enable = true;
