@@ -40,6 +40,24 @@
     ];
   };
 
+  fileSystems."/mnt/shared" = {
+    device = "/dev/disk/by-uuid/A25AF69A5AF66B05";
+    fsType = "ntfs3";
+    noCheck = true;
+    options = [
+      "rw"
+      "nofail"
+      "x-systemd.device-timeout=10s"
+      "nodev"
+      "nosuid"
+      "uid=1000"
+      "gid=100"
+      "dmask=0022"
+      "fmask=0133"
+      "windows_names"
+    ];
+  };
+
   swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
