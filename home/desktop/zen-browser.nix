@@ -1,5 +1,6 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
 let
+  t = config.desktop.ui.tokens;
   mkForceAddon = slug: {
     install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
     installation_mode = "force_installed";
@@ -35,8 +36,10 @@ in
         "intl.accept_languages" = "ja,en-US,en";
         "trailhead.firstrun.didSeeAboutWelcome" = true;
         "zen.welcome-screen.seen" = true;
+        "ui.systemUsesDarkTheme" = 1;
+        "layout.css.prefers-color-scheme.content-override" = 0;
 
-        # Enable userContent.css for site-scoped grayscale.
+        # Enable userChrome.css and userContent.css.
         "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
 
         # Block video/audio autoplay and desktop notification prompts.
@@ -55,6 +58,26 @@ in
         "browser.urlbar.suggest.quicksuggest.sponsored" = false;
         "browser.urlbar.suggest.quicksuggest.nonsponsored" = false;
       };
+
+      # Align Zen chrome palette with desktop Warm Obsidian Blue tokens.
+      userChrome = ''
+        :root {
+          --zen-primary-color: ${t.colors.accent} !important;
+          --zen-main-browser-background: ${t.colors.background} !important;
+          --zen-main-browser-background-toolbar: ${t.colors.background} !important;
+          --zen-themed-toolbar-bg: ${t.colors.background} !important;
+          --toolbar-bgcolor: ${t.colors.background} !important;
+          --lwt-accent-color: ${t.colors.background} !important;
+          --toolbar-color: ${t.colors.foreground} !important;
+          --toolbar-field-background-color: ${t.colors.surface} !important;
+          --toolbar-field-focus-background-color: ${t.colors.surfaceElevated} !important;
+          --toolbar-field-border-color: ${t.colors.border} !important;
+          --toolbar-field-focus-border-color: ${t.colors.accent} !important;
+          --toolbar-field-color: ${t.colors.foreground} !important;
+          --tab-selected-bgcolor: ${t.colors.surfaceElevated} !important;
+          --zen-border-radius: 12px !important;
+        }
+      '';
 
       # Desaturate YouTube and X via an overlay so position:fixed layouts do not break
       # and fullscreen video (top-layer) keeps color when intentionally watching.

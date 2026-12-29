@@ -73,6 +73,8 @@
       ];
       rightWidgets = [
         "systemTray"
+        "cpuUsage"
+        "memUsage"
         "notificationButton"
         "controlCenterButton"
       ];
@@ -112,8 +114,8 @@
   weatherEnabled = false;
   showMusic = true;
   showClipboard = false;
-  showCpuUsage = false;
-  showMemUsage = false;
+  showCpuUsage = true;
+  showMemUsage = true;
   showCpuTemp = false;
   showGpuTemp = false;
   showSystemTray = true;
@@ -132,19 +134,22 @@
   launcherUseOverlayLayer = true;
   dankLauncherV2Size = "compact";
   dankLauncherV2ShowFooter = false;
+  dankLauncherV2ShowSourceBadges = false;
   dankLauncherV2BorderEnabled = true;
   dankLauncherV2BorderThickness = 1;
-  dankLauncherV2BorderColor = "primary";
+  dankLauncherV2BorderColor = "outline";
   dankLauncherV2UnloadOnClose = true;
   dankLauncherV2IncludeFilesInAll = false;
   dankLauncherV2IncludeFoldersInAll = false;
   spotlightBarShowModeChips = false;
+  spotlightCloseNiriOverview = true;
 
+  controlCenterTileColorMode = "primary";
   controlCenterWidgets = [
     {
       id = "volumeSlider";
       enabled = true;
-      width = 50;
+      width = 100;
     }
     {
       id = "wifi";
@@ -171,6 +176,16 @@
       enabled = true;
       width = 50;
     }
+    {
+      id = "doNotDisturb";
+      enabled = true;
+      width = 50;
+    }
+    {
+      id = "diskUsage";
+      enabled = true;
+      width = 100;
+    }
   ];
   controlCenterShowNetworkIcon = true;
   controlCenterShowBluetoothIcon = true;
@@ -183,6 +198,9 @@
 
   notificationCompactMode = true;
   notificationOverlayEnabled = false;
+  notificationPopupPosition = 0;
+  notificationPopupShadowEnabled = true;
+  notificationAnimationSpeed = 2;
   notificationShowTimeoutBar = true;
   notificationDedupeEnabled = true;
   notificationHistoryEnabled = true;
