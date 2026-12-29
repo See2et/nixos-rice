@@ -129,7 +129,8 @@ in
       xwayland-satellite
       wl-clipboard
       playerctl
-      swayimg
+      loupe
+      showtime
       mpv
       pavucontrol
       pulseaudio
@@ -139,9 +140,8 @@ in
       ankiWithRequestedAddons
       pkgsUnstable.obsidian
       obs-studio
-      thunar
-      thunar-archive-plugin
-      thunar-volman
+      nautilus
+      sushi
       p7zip
     ])
     ++ lib.optionals isX86_64 (

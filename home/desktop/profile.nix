@@ -24,7 +24,6 @@
 
   # Standalone profiles no longer install binaries under /etc/profiles/per-user.
   xdg.desktopEntries = {
-    swayimg-visible.exec = lib.mkForce "${config.home.profileDirectory}/bin/swayimg %F";
     zen-url.exec = lib.mkForce "${config.home.profileDirectory}/bin/zen-twilight --name zen-twilight %U";
     figma-url.exec = lib.mkForce "${config.home.profileDirectory}/bin/figma-linux %U";
   };
