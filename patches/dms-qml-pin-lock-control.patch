@@ -9,6 +9,17 @@ diff --git a/Common/SettingsData.qml b/Common/SettingsData.qml
      property string customPowerActionLogout: ""
      property string customPowerActionSuspend: ""
      property string customPowerActionHibernate: ""
+diff --git a/Common/settings/SettingsSpec.js b/Common/settings/SettingsSpec.js
+--- a/Common/settings/SettingsSpec.js
++++ b/Common/settings/SettingsSpec.js
+@@ -508,7 +508,6 @@
+     powerMenuActions: { def: ["reboot", "logout", "poweroff", "lock", "suspend", "restart"] },
+     powerMenuDefaultAction: { def: "logout" },
+     powerMenuGridLayout: { def: false },
+-    customPowerActionLock: { def: "" },
+     customPowerActionLogout: { def: "" },
+     customPowerActionSuspend: { def: "" },
+     customPowerActionHibernate: { def: "" },
 diff --git a/DMSShellIPC.qml b/DMSShellIPC.qml
 --- a/DMSShellIPC.qml
 +++ b/DMSShellIPC.qml

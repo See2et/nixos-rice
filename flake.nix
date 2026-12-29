@@ -539,6 +539,7 @@
                 dms_service_qml="${dmsPackage}/share/quickshell/dms/Services/DMSService.qml"
                 idle_service_qml="${dmsPackage}/share/quickshell/dms/Services/IdleService.qml"
                 session_service_qml="${dmsPackage}/share/quickshell/dms/Services/SessionService.qml"
+                settings_spec_js="${dmsPackage}/share/quickshell/dms/Common/settings/SettingsSpec.js"
                 wrapped_bin="${dmsPackage}/bin/.dms-wrapped"
 
                 test "$(grep -c 'function unlock()' "$lock_qml")" -eq 1
@@ -551,7 +552,7 @@
                 ! grep -F 'userPamDir' "$pam_qml"
                 ! grep -F 'resolve-lock' "$pam_qml"
                 ! grep -F 'lockComponent' "$lock_qml" "$idle_service_qml"
-                ! grep -F 'customPowerActionLock' "$lock_qml"
+                ! grep -F 'customPowerActionLock' "$lock_qml" "$settings_spec_js"
                 ! grep -F 'handleLoginctlCustomLock' "$lock_qml"
                 ! grep -F 'SettingsData.loginctlLockIntegration' "$lock_qml" "$session_service_qml"
                 ! grep -F 'loginctl.lockerReady' "$lock_content_qml"
