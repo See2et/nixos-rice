@@ -78,21 +78,6 @@ in
           --zen-border-radius: 12px !important;
         }
       '';
-
-      # Desaturate YouTube and X via an overlay so position:fixed layouts do not break
-      # and fullscreen video (top-layer) keeps color when intentionally watching.
-      userContent = ''
-        @-moz-document domain("youtube.com"), domain("youtu.be"), domain("x.com"), domain("twitter.com") {
-          html::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 2147483647;
-            backdrop-filter: grayscale(100%);
-          }
-        }
-      '';
     };
   };
 }
