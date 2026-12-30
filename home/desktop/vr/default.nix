@@ -5,5 +5,6 @@
     ./alvr.nix
     ./wayvr.nix
     ./vrchat.nix
+    ./chrome-unext-vr.nix
   ];
 }
