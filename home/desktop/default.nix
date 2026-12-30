@@ -28,6 +28,12 @@ in
   config = {
     programs.niri.enable = true;
 
+    home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.1password/agent.sock";
+
+    programs.ssh.settings."*" = lib.mkForce {
+      IdentityAgent = "~/.1password/agent.sock";
+    };
+
     programs.alacritty = {
       enable = true;
       settings = {
