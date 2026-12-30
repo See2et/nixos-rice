@@ -17,6 +17,10 @@ let
       substituteInPlace dashboard/wivrn_server.cpp \
         --replace-fail 'QApplication::arguments().mid(1)' \
                        'QStringList{"--no-manage-active-runtime"} + QApplication::arguments().mid(1)'
+      # Fit UDP video shards inside Tailscale's 1280-byte MTU without IP fragmentation.
+      substituteInPlace common/wivrn_packets.h \
+        --replace-fail 'inline static const size_t max_payload_size = 1400;' \
+                       'inline static const size_t max_payload_size = 1100;'
     '';
     postInstall = (oldAttrs.postInstall or "") + ''
       install -Dm644 ${clientApk} "$out/share/wivrn/WiVRn-release.apk"
@@ -67,8 +71,12 @@ in
     steam.importOXRRuntimes = false;
   };
 
-  # WiVRn is reachable from the headset LAN connected to the Desktop Ethernet port.
+  # WiVRn is reachable from the headset LAN and Tailscale.
   networking.firewall.interfaces.enp12s0 = {
+    allowedTCPPorts = [ 9757 ];
+    allowedUDPPorts = [ 9757 ];
+  };
+  networking.firewall.interfaces.tailscale0 = {
     allowedTCPPorts = [ 9757 ];
     allowedUDPPorts = [ 9757 ];
   };
