@@ -1,16 +1,16 @@
 { pkgs }:
 let
   inherit (pkgs.stdenv) hostPlatform;
-  version = "1.0.6.1026726559";
+  version = "1.0.24.1047115588";
   # shortcut: upstream serves unversioned URLs; update version and hashes together when bumping.
   sources = {
     x86_64-linux = {
       platform = "linux";
-      hash = "sha256-RDpJBcUh3xhISAX+bnicAqv3lDW0rI/qMhnrOjEVsdU=";
+      hash = "sha256-DfUjBIlJinOYP94/FnEGjoAb7iHvk/xk3G4YbJAvAVA=";
     };
     aarch64-darwin = {
       platform = "macos_silicon";
-      hash = "sha256-Cpxu6ng6LJEaV2dywCJIhIpfRGv8dztouaUoIklfjEE=";
+      hash = "sha256-opM0HOKm5L3n3eA6uff5TkoZgbdXjpASOGTqniLOcRc=";
     };
   };
   source = sources.${hostPlatform.system};
@@ -41,7 +41,7 @@ pkgs.stdenv.mkDerivation {
   installCheckPhase = ''
     runHook preInstallCheck
     test -f "$out/share/gwscli/skills/gwscli/SKILL.md"
-    "$out/bin/gwscli" version
+    "$out/bin/gwscli" version | grep -Fx "gwscli version ${version}"
     runHook postInstallCheck
   '';
 

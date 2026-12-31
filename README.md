@@ -155,6 +155,10 @@ Desktop の WiVRn はベース nixpkgs のリリースを使います。サー�
 
 Neovim の外部ツール（LSP / formatter / linter）は Nix、プラグインは lazy.nvim で管理します。`:Lazy sync` 後、検証した `:lua print(require("lazy.core.config").options.lockfile)` のファイルを `home/common/dotfiles/nvim/lazy-lock.json` へコピーして pin を保存します。実行用 lock は書き込み可能な state 配下にあり、リポジトリの pin が変わると次回起動時に同期されます。Treesitter はプラグイン更新時に parser / query を一緒に再構築します。Rust などシステムライブラリを使うプロジェクトでは、必要な依存を含む devShell 内から `nvim` を起動してください。
 
+### gwscli
+
+Google の配布 URL はバージョンを含みません。ハッシュ不一致時は `https://dl.google.com/workspace-cli/{linux,macos_silicon}/gwscli` の両方を取得し、配布元とバージョンを確認します。Mac 版は `codesign --verify --strict` と `codesign -dv --verbose=2` で Google LLC の署名を確認します。両版の `nix hash file` の結果と共通バージョンを `packages/gwscli/default.nix` で一緒に更新してください。ビルド時に実行ファイルのバージョンと同梱スキルを検証します。
+
 ### Vite+
 
 Desktop / WSL / Darwin 共通で `vp`・`vpr`・`vpx` を導入します。Node.js とパッケージマネージャーは既存の Nix パッケージを使い、Vite+ による管理・ダウンロードは無効です。`vite-plus/config.json` は Home Manager 管理のため、`vp env on/off` では変更せず Nix 側を編集します。CLI の更新も `vp upgrade` ではなく `packages/vite-plus/` の version・配布 hash・npm lock・npmDepsHash を更新して行います。
