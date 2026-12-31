@@ -78,7 +78,8 @@ def os_changes(base):
 def main(host, hm, *args):
     if args not in ((), ("home",), ("os",), ("status",)):
         sys.exit("usage: re [status|home|os]")
-    target = "/etc/nixos#" + host
+    # The wrapper enters /etc/nixos. Nix path: inputs reject symlink ancestors on macOS.
+    target = f"{Path.cwd()}#{host}"
     flake = ["--flake", "path:" + target]
     home = [hm, "switch", "-b", "hm-backup", *flake]
     if host == "darwin":

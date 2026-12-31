@@ -6,7 +6,9 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export HOME="$tmp" PATH="$tmp/bin:$PATH" GIT_CONFIG_NOSYSTEM=1
 mkdir "$tmp/bin" "$tmp/repo"
-cd "$tmp/repo"
+ln -s repo "$tmp/etc-link"
+cd "$tmp/etc-link"
+repo=$(pwd -P)
 echo "#!$BASH" > "$tmp/bin/stub"
 cat >> "$tmp/bin/stub" <<'STUB'
 set -eu
@@ -53,7 +55,7 @@ touch home/new
 sed 's/"a"/"changed"/' flake.lock > updated && mv updated flake.lock
 check '' desktop status
 grep -q 're home' "$tmp/out"
-check 'home-manager switch -b hm-backup --flake path:/etc/nixos#desktop' desktop
+check "home-manager switch -b hm-backup --flake path:$repo#desktop" desktop
 
 sed 's/"b"/"changed"/' flake.lock > updated && mv updated flake.lock
 check '' desktop
@@ -70,15 +72,16 @@ grep -q system.nix "$tmp/out"
 check '' wsl
 grep -qi 'commit' "$tmp/out"
 for step in dry-activate test switch; do
-  grep -Fxq "sudo nixos-rebuild $step --flake /etc/nixos#wsl" "$tmp/out"
+  grep -Fxq "sudo nixos-rebuild $step --flake $repo#wsl" "$tmp/out"
 done
-check 'home-manager switch -b hm-backup --flake path:/etc/nixos#wsl' wsl home
-check 'sudo nixos-rebuild dry-activate --flake path:/etc/nixos#wsl' wsl os
-check 'sudo darwin-rebuild build --flake path:/etc/nixos#darwin' darwin os
+check "home-manager switch -b hm-backup --flake path:$repo#wsl" wsl home
+check "sudo nixos-rebuild dry-activate --flake path:$repo#wsl" wsl os
+check "home-manager switch -b hm-backup --flake path:$repo#darwin" darwin home
+check "sudo darwin-rebuild build --flake path:$repo#darwin" darwin os
 
 REV=unknown
 check '' darwin
 grep -q 'Unknown OS revision' "$tmp/out"
-grep -q 'sudo darwin-rebuild switch' "$tmp/out"
+grep -Fxq "sudo darwin-rebuild switch --flake path:$repo#darwin" "$tmp/out"
 check '' desktop
 grep -q 'Unknown OS revision' "$tmp/out"

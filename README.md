@@ -103,13 +103,13 @@ nix flake check --show-trace
 初回は通常ユーザーで次を実行し、新しいシェルを開きます。`desktop` は対象に応じて `wsl` / `darwin` に置き換えてください。Plugin 更新前には Codex セッションを終了します。
 
 ```bash
-nix run /etc/nixos#homeConfigurations.desktop.config.programs.home-manager.package -- switch -b hm-backup --flake path:/etc/nixos#desktop
+nix run /etc/nixos#homeConfigurations.desktop.config.programs.home-manager.package -- switch -b hm-backup --flake "path:$(cd /etc/nixos && pwd -P)#desktop"
 ```
 
 - `re status` は稼働中の OS のコミットからの差分と未追跡ファイルを調べ、推奨操作を表示します。
 - `re` は OS に影響する変更がなければ Home Manager を適用します。OS 変更がある場合やリビジョン不明時は手順の表示で止まります。`path:` 指定や未コミットの OS ビルドではリビジョンが不明になることがあります。
 - `re home` は差分にかかわらず、上記と同じ Home Manager の適用を sudo なしで実行します。既存ファイルの退避用に `.hm-backup` を使います。
-- `re os` は`path:/etc/nixos` を使い、NixOS の `dry-activate` / Darwin の `build` だけを実行します。
+- `re os` は `/etc/nixos` の実体パスを `path:` で指定し、NixOS の `dry-activate` / Darwin の `build` だけを実行します。
 
 NixOS では次回の `re` が比較できるよう、変更を Git にコミットしてから `path:` を付けずに次の順で実行します。WSL は `#desktop` を `#wsl` に置き換えます。`test` 後に `re home` の成功を確認してから `switch` します。`test` / `switch` は実機ユーザー専用です。
 
@@ -122,8 +122,8 @@ sudo nixos-rebuild switch --flake /etc/nixos#desktop
 Darwin はビルド後、実機ユーザーが手動適用します。
 
 ```bash
-sudo darwin-rebuild build --flake path:/etc/nixos#darwin
-sudo darwin-rebuild switch --flake path:/etc/nixos#darwin
+sudo darwin-rebuild build --flake path:/private/etc/nixos#darwin
+sudo darwin-rebuild switch --flake path:/private/etc/nixos#darwin
 ```
 
 ## 依存の更新

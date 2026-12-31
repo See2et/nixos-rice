@@ -1,6 +1,6 @@
 # Skills更新の自動監査
 
-Home Manager適用後、対話Zshで`/etc/nixos`の`nix flake update`を実行すると、Skills配下の入力の変更を検出する。`skills`、`skills/yomiyasu`の個別更新と、入力指定なしの全更新に対応する。別ディレクトリからは`--flake /etc/nixos`または`--flake path:/etc/nixos`を指定できる。
+Home Manager適用後、対話Zshで`/etc/nixos`の`nix flake update`を実行すると、Skills配下の入力の変更を検出する。`skills`、`skills/yomiyasu`の個別更新と、入力指定なしの全更新に対応する。別ディレクトリからは`--flake /etc/nixos`を指定できる。
 
 ```sh
 cd /etc/nixos
