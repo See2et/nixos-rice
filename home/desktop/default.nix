@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 {
   imports = [
     ./dank-material-shell.nix
@@ -23,6 +23,7 @@
   options.programs.niri.enable = lib.mkEnableOption "niri";
 
   config = {
+    home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.1password/agent.sock";
     programs.niri.enable = true;
 
     programs.alacritty = {

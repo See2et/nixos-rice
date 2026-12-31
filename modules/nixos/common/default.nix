@@ -16,7 +16,6 @@
     ./codex.nix
     ./fonts.nix
     ./nixos-repo-permissions.nix
-    ./ssh.nix
   ];
 
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
@@ -64,6 +63,6 @@
   # --- GPG agent (platform-neutral) ---
   programs.gnupg.agent = {
     enable = true;
-    enableSSHSupport = true;
+    enableSSHSupport = false; # Home Manager selects the 1Password socket.
   };
 }

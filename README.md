@@ -25,43 +25,24 @@ cd /etc/nixos
 
 **NixOS の適用順序は `dry-activate` → `test` → `switch` です。`test` / `switch` と Darwin の activation は実機ユーザーが結果を確認しながら手動で実行してください。** Home Manager は OS と独立しています。NixOS の `test` 後、Darwin の適用後に[通常ユーザーで別途適用](#日常の更新)してください。
 
-### Private GitHub の SSH 準備（Desktop / Darwin）
+### Private GitHub の SSH 準備（Desktop / WSL / Darwin）
 
-秘密鍵は通常ユーザーの `~/.ssh/id_ed25519_personal` に置き、Git / Nix Store / root のホームへコピーしません。取得した private repository の内容は Nix Store に入ります。既存の鍵があればそのまま使います。新規作成は通常ユーザーで行います（同名ファイルがあれば中止）。
+[1Password SSH Agent](https://developer.1password.com/docs/ssh/agent/) を有効にし、使う鍵の公開鍵を GitHub に登録します。秘密鍵を Git、Nix Store、root のホームにコピーしないでください。private repository の取得内容は Nix Store に入ります。
 
-```bash
-mkdir -p ~/.ssh
-chmod 700 ~/.ssh
-test ! -e ~/.ssh/id_ed25519_personal && test ! -e ~/.ssh/id_ed25519_personal.pub && ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_personal
-cat ~/.ssh/id_ed25519_personal.pub
-```
+Home Manager の初回適用前は、自分の環境に対応する手順だけを通常ユーザーで実行します。適用後は新しいログインセッションで `SSH_AUTH_SOCK` が設定されます。
 
-表示した**公開鍵だけ**を GitHub の Settings → SSH and GPG keys に登録し、private repository の read 権限を確認します。パスフレーズ付きの鍵は通常ユーザーの SSH agent にロードします。
+- Desktop は Linux 版 1Password を起動し、`export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"` を実行します。
+- Darwin は `export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"` を実行します。
+
+3環境とも次の手順で確認します。初回接続時は [GitHub 公式の SSH fingerprint](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) を確認します。
 
 ```bash
-# Desktop
-ssh-add ~/.ssh/id_ed25519_personal
-# Darwin（Apple の ssh-add を使用）
-/usr/bin/ssh-add --apple-use-keychain ~/.ssh/id_ed25519_personal
+ssh-add -l
+ssh -T git@github.com
+git ls-remote git@github.com:See2et/agent-skills.git HEAD
 ```
 
-初回適用前は鍵指定がまだ有効でない場合があります。通常ユーザーで鍵を明示して接続を確認してください。host key の確認を求められたら、[GitHub 公式の SSH fingerprint](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints) と一致することを確認してから承認します。
-
-```bash
-ssh -i ~/.ssh/id_ed25519_personal -T git@github.com
-```
-
-初回の通常ユーザービルドだけ、一時的に `GIT_SSH_COMMAND` で鍵を指定します。適用後はシステム SSH 設定が GitHub の公式 Ed25519 host key を固定し、root の GitHub 接続だけに通常ユーザーの鍵パスを指定します。sudo は `SSH_AUTH_SOCK` を保持するため、ロード済み agent を利用できます。通常の sudo rebuild に `GIT_SSH_COMMAND` の保持は不要です。WSL はこの sudo SSH 設定の対象外です。
-
-適用後、通常ユーザーから root の認証と repository の read 権限を確認してください。
-
-```bash
-sudo ssh -G git@github.com | rg '^(identityfile|identitiesonly|stricthostkeychecking|hostkeyalgorithms) '
-sudo ssh -T git@github.com
-sudo git ls-remote git@github.com:See2et/agent-skills.git HEAD
-```
-
-`ssh -T` は認証成功メッセージが出ても終了コード 1 になります。ユーザー名・ホームを変更する場合は、ホストのユーザー設定と鍵の配置を合わせてください。
+`ssh -T` は認証成功時も終了コード 1 になります。OS 適用後は GitHub のホスト鍵を固定し、sudo に `SSH_AUTH_SOCK` を引き継ぎます。必要なら `sudo git ls-remote git@github.com:See2et/agent-skills.git HEAD` で確認できます。GitHub 以外の接続では従来の `~/.ssh/id_ed25519_personal` も利用できます。
 
 ### Desktop（NixOS）
 
@@ -76,7 +57,6 @@ sudo git ls-remote git@github.com:See2et/agent-skills.git HEAD
 4. 初回は通常ユーザーでビルドし、実機ユーザーが各段階を確認して手動適用します。
 
 ```bash
-export GIT_SSH_COMMAND='ssh -i ~/.ssh/id_ed25519_personal -o IdentitiesOnly=yes'
 nix flake check --show-trace
 nix build .#nixosConfigurations.desktop.config.system.build.toplevel --out-link result
 system_path=$(readlink -f result)
@@ -84,7 +64,6 @@ sudo "$system_path/bin/switch-to-configuration" dry-activate
 sudo "$system_path/bin/switch-to-configuration" test
 sudo nix-env --profile /nix/var/nix/profiles/system --set "$system_path"
 sudo "$system_path/bin/switch-to-configuration" switch
-unset GIT_SSH_COMMAND
 ```
 
 ### WSL（NixOS-WSL）
@@ -105,12 +84,10 @@ sudo nixos-rebuild switch --flake /etc/nixos#wsl
 初回は通常ユーザーでビルドし、実機ユーザーが手動適用します。`darwin-rebuild` が未導入でもこの手順を使えます。
 
 ```bash
-export GIT_SSH_COMMAND='ssh -i ~/.ssh/id_ed25519_personal -o IdentitiesOnly=yes'
 nix flake check --show-trace
 nix build .#darwinConfigurations.darwin.system --out-link result
 sudo nix-env --profile /nix/var/nix/profiles/system --set "$(readlink -f result)"
 sudo ./result/activate
-unset GIT_SSH_COMMAND
 ```
 
 ## 日常の更新

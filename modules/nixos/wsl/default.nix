@@ -4,9 +4,16 @@
 # GUARDRAIL: This file must NOT be imported by desktop or common modules.
 # Includes: nix-ld, allowUnsupportedSystem, usbip.
 
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
+  imports = [
+    (import ../../shared/github-ssh.nix {
+      inherit lib;
+      username = "nixos";
+    })
+  ];
+
   # --- nix-ld (dynamic linking for unpatched binaries) ---
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [

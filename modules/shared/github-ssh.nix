@@ -2,7 +2,6 @@
 {
   lib,
   username,
-  homeDirectory,
 }:
 {
   # Source: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
@@ -16,12 +15,12 @@
       GlobalKnownHostsFile /etc/ssh/ssh_known_hosts
       UserKnownHostsFile /dev/null
     Match host github.com localuser root
-      IdentityFile ${homeDirectory}/.ssh/id_ed25519_personal
-      IdentitiesOnly yes
+      IdentityFile none
+      IdentitiesOnly no
     Host *
   '';
 
-  # Passphrase-protected keys must first be loaded by the normal user.
+  # Use the invoking user's agent for private flake inputs.
   security.sudo.extraConfig = ''
     Defaults:${username} env_keep += "SSH_AUTH_SOCK"
   '';
